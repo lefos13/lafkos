@@ -1,4 +1,4 @@
-import type { ContentDataset } from './content-api';
+import type { ContentArchive } from './content-api';
 import type { Locale } from './locales';
 import { DEFAULT_SITE_ORIGIN, normalizeTrailingSlash } from './urls';
 
@@ -48,7 +48,7 @@ function section(
   return lines;
 }
 
-export function buildLlmsTxt(dataset: ContentDataset): string {
+export function buildLlmsTxt(dataset: ContentArchive): string {
   const lines: string[] = [
     '# Lafkos Guide',
     '',
@@ -56,7 +56,6 @@ export function buildLlmsTxt(dataset: ContentDataset): string {
     '',
     `- Canonical site: ${absoluteUrl('/')}`,
     '- Languages: Greek (el, default) and English (en)',
-    `- Build-time content source: ${dataset.source === 'sanity' ? 'Sanity CMS' : 'local seed archive'}`,
     '- Coverage: places and landmarks, hiking and drive routes, local history stories, events, and a historical timeline',
     '',
     '## Primary pages',

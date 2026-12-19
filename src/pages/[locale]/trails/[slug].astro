@@ -4,9 +4,9 @@ import SeedNotice from '../../../components/SeedNotice.astro';
 import ShareActions from '../../../components/ShareActions.astro';
 import ResponsiveImage from '../../../components/ResponsiveImage.astro';
 import {
-  fetchSanityContent,
+  getContentArchive,
   getLocalizedEditorialMetadata,
-  type ContentDataset,
+  type ContentArchive,
 } from '../../../lib/content-api';
 import { locales, otherLocale, type Locale } from '../../../lib/locales';
 import { getAbsoluteCanonicalUrl } from '../../../lib/urls';
@@ -17,7 +17,7 @@ import { parseYouTubeVideoId } from '../../../lib/video';
 import { buildTrailJsonLd, formatSeoSnippet } from '../../../lib/structured-data';
 
 export async function getStaticPaths() {
-  const dataset = await fetchSanityContent();
+  const dataset = getContentArchive();
   return locales.flatMap((locale) =>
     dataset.trails.map((trail) => ({
       params: { locale, slug: trail.slug[locale] },
@@ -28,7 +28,7 @@ export async function getStaticPaths() {
 const { locale, trail, dataset } = Astro.props as {
   locale: Locale;
   trail: Trail;
-  dataset: ContentDataset;
+  dataset: ContentArchive;
 };
 const ui = getCopy(locale);
 const category = dataset.categories.find((item) => item.id === 'trail');

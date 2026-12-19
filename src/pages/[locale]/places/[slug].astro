@@ -4,9 +4,9 @@ import SeedNotice from '../../../components/SeedNotice.astro';
 import ShareActions from '../../../components/ShareActions.astro';
 import ResponsiveImage from '../../../components/ResponsiveImage.astro';
 import {
-  fetchSanityContent,
+  getContentArchive,
   getLocalizedEditorialMetadata,
-  type ContentDataset,
+  type ContentArchive,
 } from '../../../lib/content-api';
 import { locales, otherLocale, type Locale } from '../../../lib/locales';
 import { getAbsoluteCanonicalUrl } from '../../../lib/urls';
@@ -15,7 +15,7 @@ import type { Place } from '../../../lib/content';
 import { parseYouTubeVideoId } from '../../../lib/video';
 import { buildPlaceJsonLd, formatSeoSnippet } from '../../../lib/structured-data';
 export async function getStaticPaths() {
-  const dataset = await fetchSanityContent();
+  const dataset = getContentArchive();
   return locales.flatMap((locale) =>
     dataset.places.map((place) => ({
       params: { locale, slug: place.slug[locale] },
@@ -26,7 +26,7 @@ export async function getStaticPaths() {
 const { locale, place, dataset } = Astro.props as {
   locale: Locale;
   place: Place;
-  dataset: ContentDataset;
+  dataset: ContentArchive;
 };
 const ui = getCopy(locale);
 const category = dataset.categories.find((item) => item.id === place.category);

@@ -1,6 +1,6 @@
 /*
  * Remote image URL optimization and responsive srcset utilities.
- * Handles Wikimedia standard thumbnail step conventions, Sanity CDN params,
+ * Handles Wikimedia standard thumbnail step conventions, Unsplash params,
  * and graceful fallback for unsupported external image hosts without proxying.
  */
 
@@ -44,9 +44,6 @@ export function isResizableHost(src: string): boolean {
     ) {
       return true;
     }
-    if (url.hostname === 'cdn.sanity.io' && url.pathname.startsWith('/images/')) {
-      return true;
-    }
     if (url.hostname === 'images.unsplash.com') {
       return true;
     }
@@ -59,7 +56,7 @@ export function isResizableHost(src: string): boolean {
 /*
  * Generates an optimized remote image URL for a given target width.
  * For upload.wikimedia.org, generates valid standard thumbnail step paths.
- * For Sanity CDN, adds or updates `w`, `auto=format`, and `q` parameters.
+ * For Unsplash, adds or updates `w`, `auto=format`, and `q` parameters.
  * For unsupported hosts, returns the original source unmodified.
  */
 export function getOptimizedImageUrl(src: string, width: number): string {
@@ -104,17 +101,6 @@ export function getOptimizedImageUrl(src: string, width: number): string {
     ) {
       const step = getClosestWikimediaStep(width);
       url.searchParams.set('width', step.toString());
-      return url.toString();
-    }
-
-    if (url.hostname === 'cdn.sanity.io' && url.pathname.startsWith('/images/')) {
-      url.searchParams.set('w', Math.round(width).toString());
-      if (!url.searchParams.has('auto')) {
-        url.searchParams.set('auto', 'format');
-      }
-      if (!url.searchParams.has('q')) {
-        url.searchParams.set('q', '80');
-      }
       return url.toString();
     }
 

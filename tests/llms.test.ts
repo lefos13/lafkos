@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { categories, places, stories, trails } from '../src/data/content';
-import type { ContentDataset } from '../src/lib/content-api';
+import type { ContentArchive } from '../src/lib/content-api';
 import { buildLlmsTxt } from '../src/lib/llms';
 
 /*
@@ -9,20 +9,18 @@ import { buildLlmsTxt } from '../src/lib/llms';
  * than a snapshot of prose.
  */
 describe('llms.txt index', () => {
-  const dataset: ContentDataset = {
+  const dataset: ContentArchive = {
     places,
     trails,
     stories,
     categories,
-    source: 'seed',
   };
   const output = buildLlmsTxt(dataset);
 
-  it('declares the canonical origin, both locales, and the content source', () => {
+  it('declares the canonical origin, and both locales', () => {
     expect(output.startsWith('# Lafkos Guide\n')).toBe(true);
     expect(output).toContain('https://lafkos-guide.vercel.app/');
     expect(output).toContain('Greek (el, default) and English (en)');
-    expect(output).toContain('Build-time content source: local seed archive');
     expect(output).toContain('https://lafkos-guide.vercel.app/sitemap-index.xml');
   });
 

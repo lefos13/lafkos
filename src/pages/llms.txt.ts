@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { fetchSanityContent } from '../lib/content-api';
+import { getContentArchive } from '../lib/content-api';
 import { buildLlmsTxt } from '../lib/llms';
 
 /*
@@ -7,7 +7,7 @@ import { buildLlmsTxt } from '../lib/llms';
  * HTML routes so the links and summaries cannot drift from the published site.
  */
 export const GET: APIRoute = async () => {
-  const dataset = await fetchSanityContent();
+  const dataset = getContentArchive();
   return new Response(buildLlmsTxt(dataset), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });

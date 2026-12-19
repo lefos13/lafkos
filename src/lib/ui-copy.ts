@@ -91,13 +91,6 @@ export const copy = {
     timelineDescription:
       'Ιστορικό χρονολόγιο πέντε αιώνων για τον Λαύκο: από τον αρχικό οικισμό του 15ου αιώνα και την αρχιτεκτονική ακμή μέχρι τη σύγχρονη κληρονομιά.',
     footer: 'Ένας ανεξάρτητος κοινοτικός οδηγός για τον Λαύκο και το Νότιο Πήλιο.',
-    dataSource: 'Πηγή δεδομένων:',
-    cmsLiveTitle: 'Sanity CMS (Live Content Lake)',
-    cmsLiveBadge: 'Sanity CMS',
-    seedFallbackTitle: 'Λειτουργία με Τοπικά Δεδομένα (Seed Fallback)',
-    seedFallbackBadge: 'Local Seed Fallback',
-    seedFallbackWarning:
-      'Προσοχή: Αυτή η εγκατάσταση εκτελείται με τοπικά προσωρινά δεδομένα (Local Seed Fallback) και όχι με το ζωντανό Sanity CMS. Οι αλλαγές που συγχρονίστηκαν στο CMS δεν θα εμφανίζονται εδώ μέχρι να ρυθμιστούν οι μεταβλητές περιβάλλοντος και να γίνει redeploy.',
     language: 'English',
     shareTitle: 'Κοινοποίηση',
     shareAriaGroup: 'Επιλογές κοινοποίησης',
@@ -196,13 +189,6 @@ export const copy = {
     timelineDescription:
       'A five-century historical timeline of Lafkos: from its 15th-century origins and stone architectural heritage to modern village life in South Pelion.',
     footer: 'An independent community guide to Lafkos and South Pelion.',
-    dataSource: 'Data source:',
-    cmsLiveTitle: 'Sanity CMS (Live Content Lake)',
-    cmsLiveBadge: 'Sanity CMS',
-    seedFallbackTitle: 'Running with Local Seed Fallback',
-    seedFallbackBadge: 'Local Seed Fallback',
-    seedFallbackWarning:
-      'Warning: This deployment is running on local fallback data (Local Seed Fallback) rather than the live Sanity CMS. Changes synced in the CMS will not appear here until environment variables are set and a redeploy is triggered.',
     language: 'Ελληνικά',
     shareTitle: 'Share',
     shareAriaGroup: 'Share options',

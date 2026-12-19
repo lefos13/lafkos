@@ -11,7 +11,7 @@ const VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
  * Extracts the video id from a supported YouTube URL.
  *
  * Only https is accepted: an http embed would be blocked as mixed content on
- * this https-only site anyway, so rejecting it early keeps seed data honest.
+ * this https-only site anyway, so rejecting it early keeps archive data honest.
  * Extra query parameters (t, si, list, …) are tolerated; anything that does
  * not resolve to a video id yields undefined rather than throwing.
  */
@@ -30,9 +30,7 @@ export function parseYouTubeVideoId(url: string): string | undefined {
    * canonical domains; everything else is out of contract. */
   if (host === 'youtu.be') {
     const segments = parsed.pathname.split('/').filter(Boolean);
-    return segments.length === 1 && VIDEO_ID_PATTERN.test(segments[0])
-      ? segments[0]
-      : undefined;
+    return segments.length === 1 && VIDEO_ID_PATTERN.test(segments[0]) ? segments[0] : undefined;
   }
   if (host !== 'youtube.com' && host !== 'youtube-nocookie.com') return undefined;
 

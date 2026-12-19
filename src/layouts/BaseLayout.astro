@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import { otherLocale, type Locale } from '../lib/locales';
 import { getCopy } from '../lib/ui-copy';
-import { fetchSanityContent } from '../lib/content-api';
 import { formatPageTitle, getLocalizedUrlPaths } from '../lib/urls';
 import { serializeJsonLd } from '../lib/structured-data';
 
@@ -24,7 +23,6 @@ interface Props {
   minimalHeader?: boolean;
   isMapPage?: boolean;
   alternateHref?: string;
-  contentSource?: 'sanity' | 'seed';
   jsonLd?: unknown;
 }
 
@@ -47,7 +45,6 @@ const {
   jsonLd,
   isMapPage = false,
   alternateHref,
-  contentSource,
 } = Astro.props;
 const ui = getCopy(locale);
 const alternateLocale = otherLocale(locale);
@@ -115,9 +112,6 @@ const socialImageType = inferImageType(
  * budget; long editorial titles keep their full wording without truncation.
  */
 const pageTitle = formatPageTitle(title);
-const dataset = await fetchSanityContent();
-const activeSource = contentSource ?? dataset.source;
-const isCms = activeSource === 'sanity';
 const navEventsLabel = locale === 'el' ? 'Εκδηλώσεις' : 'Events';
 const navTimelineLabel = locale === 'el' ? 'Χρονολόγιο' : 'Timeline';
 ---
@@ -224,40 +218,6 @@ const navTimelineLabel = locale === 'el' ? 'Χρονολόγιο' : 'Timeline';
             <a href={`/${locale}/accessibility/`}>{ui.accessibilityTitle}</a>
             <a href={alternatePath}>{ui.language}</a>
           </nav>
-        </div>
-        <div class="container footer-status-wrap">
-          {
-            isCms ? (
-              <aside
-                class="footer-status footer-status--cms"
-                role="status"
-                aria-label={ui.dataSource}
-              >
-                <span class="footer-status-dot" aria-hidden="true" />
-                <span class="footer-status-text">
-                  {ui.dataSource} <strong>{ui.cmsLiveTitle}</strong>
-                </span>
-                <span class="footer-status-badge footer-status-badge--cms">{ui.cmsLiveBadge}</span>
-              </aside>
-            ) : (
-              <aside
-                class="footer-status footer-status--warning"
-                role="alert"
-                aria-label={ui.dataSource}
-              >
-                <div class="footer-status-warning-header">
-                  <span class="footer-status-icon" aria-hidden="true">
-                    ⚠️
-                  </span>
-                  <strong>{ui.seedFallbackTitle}</strong>
-                  <span class="footer-status-badge footer-status-badge--warning">
-                    {ui.seedFallbackBadge}
-                  </span>
-                </div>
-                <p class="footer-status-desc">{ui.seedFallbackWarning}</p>
-              </aside>
-            )
-          }
         </div>
       </footer>
     </div>
