@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import FeatureCard from '../../../components/FeatureCard.astro';
-import SeedNotice from '../../../components/SeedNotice.astro';
-import { fetchSanityContent } from '../../../lib/content-api';
+import UnverifiedNotice from '../../../components/UnverifiedNotice.astro';
+import { getContentArchive } from '../../../lib/content-api';
 import { locales, otherLocale, type Locale } from '../../../lib/locales';
 import { getCopy } from '../../../lib/ui-copy';
 import { buildHubJsonLd } from '../../../lib/structured-data';
@@ -20,7 +20,7 @@ export function getStaticPaths() {
 const { locale } = Astro.props as { locale: Locale };
 const ui = getCopy(locale);
 const other = otherLocale(locale);
-const dataset = await fetchSanityContent();
+const dataset = getContentArchive();
 const trails = dataset.trails;
 const category = dataset.categories.find((c) => c.id === 'trail');
 
@@ -69,8 +69,8 @@ const jsonLd = buildHubJsonLd({
         {trails.map((trail) => <FeatureCard entry={trail} locale={locale} category={category} />)}
       </div>
     </section>
-    <section class="section" aria-label={ui.seed} style="margin-top: 4rem;">
-      <SeedNotice locale={locale} />
+    <section class="section" aria-label={ui.unverified} style="margin-top: 4rem;">
+      <UnverifiedNotice locale={locale} />
     </section>
   </section>
 </BaseLayout>

@@ -102,26 +102,6 @@ describe('Responsive Image Utilities', () => {
     });
   });
 
-  describe('Sanity CDN Transformation', () => {
-    const sanityUrl = 'https://cdn.sanity.io/images/prj123/production/abc123456-1200x800.jpg';
-
-    it('adds w, auto=format, and q query parameters to Sanity image URLs', () => {
-      expect(getOptimizedImageUrl(sanityUrl, 800)).toBe(`${sanityUrl}?w=800&auto=format&q=80`);
-    });
-
-    it('preserves existing query parameters on Sanity CDN URLs while setting width', () => {
-      const withCrop = `${sanityUrl}?fit=crop&crop=center`;
-      expect(getOptimizedImageUrl(withCrop, 640)).toBe(
-        `${sanityUrl}?fit=crop&crop=center&w=640&auto=format&q=80`,
-      );
-    });
-
-    it('preserves custom quality or auto settings if already specified on Sanity URL', () => {
-      const customParams = `${sanityUrl}?auto=webp&q=90`;
-      expect(getOptimizedImageUrl(customParams, 1200)).toBe(`${sanityUrl}?auto=webp&q=90&w=1200`);
-    });
-  });
-
   describe('Unsplash URL Transformation', () => {
     const unsplashUrl =
       'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1400&q=82';

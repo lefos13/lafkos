@@ -147,9 +147,9 @@ export const places: Place[] = [
     category: 'viewpoint',
     geometry: {
       type: 'Point',
-      coordinates: [23.24334, 39.17814],
+      coordinates: [23.24332, 39.1782],
     },
-    mapAnchor: [23.24334, 39.17814],
+    mapAnchor: [23.24332, 39.1782],
     images: [
       {
         src: 'https://upload.wikimedia.org/wikipedia/commons/a/ae/Pelion%2C_Pagassitikos_Gulf_and_coastline._Photo_taken_from_Lafkos_village.jpg',
@@ -185,7 +185,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -261,7 +261,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -327,7 +327,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -391,7 +391,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -451,7 +451,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -546,7 +546,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -622,7 +622,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -711,7 +711,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -806,7 +806,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -882,7 +882,8 @@ export const places: Place[] = [
         url: 'https://www.tripadvisor.com.gr/Restaurant_Review-g3526427-d11797775-Reviews-Ioannis_Drositis_Lafkos_Bakery-Lafkos_Magnesia_Region_Thessaly.html',
       },
       {
-        label: 'Greek Gastronomy Guide — Παραδοσιακό Αρτοποιείο Δροσίτη στον Λαύκο (Γιώργος Πίττας)',
+        label:
+          'Greek Gastronomy Guide — Παραδοσιακό Αρτοποιείο Δροσίτη στον Λαύκο (Γιώργος Πίττας)',
         url: 'https://www.greekgastronomyguide.gr/item/paradosiako-artopoieio-drositi-lafko-pilio/',
       },
       {
@@ -899,7 +900,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -957,7 +958,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1027,7 +1028,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1107,7 +1108,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1185,7 +1186,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1268,7 +1269,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1336,7 +1337,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1419,7 +1420,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1506,7 +1507,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1593,7 +1594,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1661,7 +1662,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1744,7 +1745,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1833,7 +1834,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1918,7 +1919,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1976,7 +1977,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2059,7 +2060,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2142,7 +2143,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2233,7 +2234,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2333,7 +2334,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2399,7 +2400,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2486,7 +2487,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2564,7 +2565,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2640,7 +2641,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2702,7 +2703,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2778,7 +2779,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2864,7 +2865,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2938,7 +2939,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3004,7 +3005,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3091,7 +3092,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3174,7 +3175,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3255,7 +3256,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3342,7 +3343,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3420,7 +3421,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3500,7 +3501,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3576,7 +3577,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3656,7 +3657,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3732,7 +3733,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3817,7 +3818,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3875,7 +3876,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3941,7 +3942,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -4007,7 +4008,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -4065,7 +4066,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -4127,7 +4128,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -4214,7 +4215,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
 ];
 
@@ -4434,7 +4435,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -4711,7 +4712,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -5010,7 +5011,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -5994,7 +5995,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -6291,7 +6292,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -6525,7 +6526,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -6889,7 +6890,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -7134,7 +7135,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -8165,7 +8166,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -8402,7 +8403,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -9516,7 +9517,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -10659,7 +10660,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -10889,7 +10890,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -11270,7 +11271,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -11617,7 +11618,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -11933,7 +11934,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -12036,7 +12037,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -12233,7 +12234,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -12344,6 +12345,7 @@ export const trails: Trail[] = [
         [23.24639, 39.17731],
       ],
     },
+    routeType: 'hiking',
     distanceMeters: 3180,
     durationMinutes: 45,
     elevationGainMeters: 55,
@@ -12444,7 +12446,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
 ];
 
@@ -12503,7 +12505,7 @@ export const stories: Story[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -12550,7 +12552,7 @@ export const stories: Story[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -12599,7 +12601,7 @@ export const stories: Story[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -12657,7 +12659,7 @@ export const stories: Story[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -12713,7 +12715,7 @@ export const stories: Story[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -12760,7 +12762,7 @@ export const stories: Story[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -12813,7 +12815,7 @@ export const stories: Story[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -12860,7 +12862,7 @@ export const stories: Story[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -12918,7 +12920,7 @@ export const stories: Story[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -12965,7 +12967,7 @@ export const stories: Story[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -13020,7 +13022,7 @@ export const stories: Story[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -13107,7 +13109,7 @@ export const stories: Story[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -13130,11 +13132,11 @@ export const stories: Story[] = [
     },
     body: {
       el: [
-        'Στα Λειβαδάκια, η Τουλούμπα του 1910 έφερνε στο χωριό νερό από τις πηγές Στάκι και Σκούρα, ενώ ο πλάτανος του 1913 σημάδευε τον κοινόχρηστο χώρο. Παράλληλα, προς την Αγία Παρασκευή, η Καινούργια Βρύση με την υψηλή παροχή εξυπηρετούσε κυρίως το πλύσιμο των γυναικών.',
+        'Στα Λειβαδάκια, η Τουλούμπα του 1910 έφερνε στο χωριό νερό από τις πηγές Στάκι και Σκούρα, ενώ ο πλάτανος του 1913 σημάδευε τον κοινόχρηστο χώρο. Λίγο πιο πέρα, η Καινούργια Βρύση με την υψηλή παροχή εξυπηρετούσε κυρίως το πλύσιμο των γυναικών.',
         'Μαζί, αυτά τα σημεία δείχνουν πως η υδροδότηση ήταν εργασία, ρυθμός και κοινωνική ζωή — όχι αόρατη υπηρεσία πίσω από έναν σωλήνα.',
       ],
       en: [
-        'In Livadakia, the 1910 Touloumba brought water from the Staki and Skoura springs, while the 1913 plane tree marked the communal space. Meanwhile, near Agia Paraskevi, high-flow Kainourgia Vrysi served especially as a place where women washed clothes.',
+        'In Livadakia, the 1910 Touloumba brought water from the Staki and Skoura springs, while the 1913 plane tree marked the communal space. Nearby, high-flow Kainourgia Vrysi served especially as a place where women washed clothes.',
         'Together, these sites show that water supply was labour, rhythm, and social life—not an invisible service behind a pipe.',
       ],
     },
@@ -13156,7 +13158,7 @@ export const stories: Story[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -13209,7 +13211,7 @@ export const stories: Story[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -13270,6 +13272,6 @@ export const stories: Story[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
 ];

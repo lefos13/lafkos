@@ -1,7 +1,6 @@
 /*
- * This is the public content contract shared by the local seed adapter and the
- * future Sanity adapter. Keeping the contract independent of either provider
- * prevents CMS details from leaking into pages or map behavior.
+ * This is the public content contract for the git-tracked Content Archive in
+ * `src/data/`. Pages, the map, and archive validation tests all depend on it.
  */
 
 import { z } from 'zod';
@@ -50,9 +49,9 @@ export const sourceSchema = z.object({
   url: z.url(),
 });
 
-/* Editorial metadata is deliberately optional so the existing seed archive
- * remains valid while each bilingual Sanity document can add search snippets,
- * social-card assets, publication provenance, and freshness dates over time. */
+/* Editorial metadata is deliberately optional so existing archive entries stay
+ * valid while individual entries add search snippets, social-card assets,
+ * publication provenance, and freshness dates over time. */
 export const seoMetadataSchema = z.object({
   title: z.string().trim().min(1).max(70).optional(),
   description: z.string().trim().min(1).max(320).optional(),
@@ -75,9 +74,7 @@ export const editorialMetadataSchema = z.object({
 });
 
 /* Optional embedded-video URL for places and trails. Only YouTube is in
- * contract; the parser is shared with the embed component. NOTE: the same
- * validation regex lives duplicated in studio/schemaTypes.ts because Studio
- * cannot import from src/ — keep both in sync when the accepted forms change. */
+ * contract; the parser is shared with the embed component. */
 export const youTubeUrlSchema = z.string().refine((url) => parseYouTubeVideoId(url) !== undefined, {
   message: 'Must be a https YouTube watch, youtu.be, shorts, or embed URL',
 });
@@ -149,7 +146,7 @@ export interface Place extends EditorialMetadata {
   practical: Localized<string[]>;
   sources: Source[];
   featured: boolean;
-  isSeed: boolean;
+  isUnverified: boolean;
 }
 
 export interface Trail extends EditorialMetadata {
@@ -180,7 +177,7 @@ export interface Trail extends EditorialMetadata {
   videoUrl?: string;
   sources: Source[];
   featured: boolean;
-  isSeed: boolean;
+  isUnverified: boolean;
 }
 
 export interface Story extends EditorialMetadata {
@@ -196,7 +193,7 @@ export interface Story extends EditorialMetadata {
   relatedKeys: string[];
   sources: Source[];
   featured: boolean;
-  isSeed: boolean;
+  isUnverified: boolean;
 }
 
 export interface MapFeatureProperties {

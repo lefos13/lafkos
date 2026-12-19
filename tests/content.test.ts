@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { places, stories, trails } from '../src/data/content';
-import { formatEntryDocuments } from '../scripts/import-entry';
 import { lineStringSchema, type Place, type Trail } from '../src/lib/content';
 import { publicMapData } from '../src/lib/content-api';
-import { transformSanityTrails } from '../src/lib/sanity-transform';
 
 function haversineLength(coordinates: Array<[number, number]>) {
   const earthRadiusMeters = 6_371_000;
@@ -26,7 +24,7 @@ function haversineLength(coordinates: Array<[number, number]>) {
   return length;
 }
 
-describe('Lafkos seed content', () => {
+describe('Lafkos Content Archive', () => {
   it('contains a bilingual slug for every place, trail, and story', () => {
     [...places, ...trails, ...stories].forEach((entry) => {
       expect(entry.slug.el).toBeTruthy();
@@ -63,13 +61,7 @@ describe('Lafkos seed content', () => {
     });
   });
 
-  it('requires seed content to identify itself before publication', () => {
-    expect(places.every((place) => place.isSeed)).toBe(true);
-    expect(trails.every((trail) => trail.isSeed)).toBe(true);
-    expect(stories.every((story) => story.isSeed)).toBe(true);
-  });
-
-  it('resolves every seeded waypoint place key to a real place entity', () => {
+  it('resolves every waypoint place key to a real place entity', () => {
     const placeKeys = new Set(places.map((place) => place.entityKey));
     trails.forEach((trail) => {
       trail.waypoints.forEach((waypoint) => {
@@ -152,9 +144,13 @@ describe('Lafkos seed content', () => {
       expect(routeText).toContain('northern regional road around Promyri');
       northernCorridor.forEach((coordinate) => {
         const nearestGeometryPoint = Math.min(
-          ...route!.geometry.coordinates.map((candidate) => haversineLength([candidate, coordinate])),
+          ...route!.geometry.coordinates.map((candidate) =>
+            haversineLength([candidate, coordinate]),
+          ),
         );
-        expect(nearestGeometryPoint, `${entityKey} ${coordinate.join(',')}`).toBeLessThanOrEqual(20);
+        expect(nearestGeometryPoint, `${entityKey} ${coordinate.join(',')}`).toBeLessThanOrEqual(
+          20,
+        );
       });
     });
   });
@@ -179,7 +175,7 @@ describe('Lafkos seed content', () => {
     expect(safetyText).toContain('unnamed roads as a confirmed ordinary-car route');
   });
 
-  /* Route expansion keeps old seed trails hiking while allowing linked
+  /* Route expansion keeps older trails hiking while allowing linked
    * waypoints to suppress only the place entities they actually reference. */
   it('defaults route type to hiking in public map data and resolves waypoint place keys', () => {
     const place: Place = {
@@ -197,7 +193,7 @@ describe('Lafkos seed content', () => {
       practical: { el: [], en: [] },
       sources: [{ label: 'Source', url: 'https://example.com' }],
       featured: false,
-      isSeed: true,
+      isUnverified: true,
     };
     const trail: Trail = {
       kind: 'trail',
@@ -235,100 +231,12 @@ describe('Lafkos seed content', () => {
       ],
       sources: [{ label: 'Source', url: 'https://example.com' }],
       featured: false,
-      isSeed: true,
+      isUnverified: true,
     };
 
     const mapData = publicMapData('en', { places: [place], trails: [trail] });
 
     expect(mapData.trails[0].properties.routeType).toBe('hiking');
     expect(mapData.waypoints.map((feature) => feature.properties.title)).toEqual(['Anonymous']);
-  });
-
-  it('carries route type and waypoint place keys through Sanity transforms', () => {
-    const transformed = transformSanityTrails([
-      {
-        _id: 'trail-drive-test-el',
-        _type: 'trail',
-        entityKey: 'drive-test',
-        language: 'el',
-        geometry: [
-          { lng: 23.2, lat: 39.1 },
-          { lng: 23.201, lat: 39.101 },
-        ],
-        routeType: 'drive',
-        waypoints: [
-          {
-            title: 'Στάση',
-            coordinate: { lng: 23.2, lat: 39.1 },
-            placeKey: 'known-place',
-          },
-        ],
-      },
-      {
-        _id: 'trail-drive-test-en',
-        _type: 'trail',
-        entityKey: 'drive-test',
-        language: 'en',
-        geometry: [
-          { lng: 23.2, lat: 39.1 },
-          { lng: 23.201, lat: 39.101 },
-        ],
-        waypoints: [
-          {
-            title: 'Stop',
-            coordinate: { lng: 23.2, lat: 39.1 },
-            placeKey: 'known-place',
-          },
-        ],
-      },
-    ]);
-
-    expect(transformed[0].routeType).toBe('drive');
-    expect(transformed[0].waypoints[0].placeKey).toBe('known-place');
-  });
-
-  it('formats route type and localized waypoint place references for Sanity', () => {
-    const [elDoc, enDoc] = formatEntryDocuments({
-      kind: 'trail',
-      entityKey: 'drive-test',
-      routeType: 'mixed',
-      slug: { el: 'mikti-diadromi', en: 'mixed-route' },
-      title: { el: 'Μικτή διαδρομή', en: 'Mixed route' },
-      eyebrow: { el: 'Διαδρομή', en: 'Route' },
-      summary: { el: 'Περίληψη', en: 'Summary' },
-      body: { el: ['Κείμενο'], en: ['Text'] },
-      geometry: {
-        type: 'LineString',
-        coordinates: [
-          [23.2, 39.1],
-          [23.201, 39.101],
-        ],
-      },
-      distanceMeters: 300,
-      durationMinutes: 10,
-      elevationGainMeters: 10,
-      difficulty: 'easy',
-      surface: { el: 'Δρόμος', en: 'Road' },
-      safety: { el: ['Προσοχή'], en: ['Take care'] },
-      waypoints: [
-        {
-          title: { el: 'Στάση', en: 'Stop' },
-          coordinate: [23.2, 39.1],
-          placeKey: 'known-place',
-        },
-      ],
-      sources: [{ label: 'Source', url: 'https://example.com' }],
-      featured: false,
-      isSeed: false,
-    });
-
-    expect(elDoc.routeType).toBe('mixed');
-    expect(enDoc.routeType).toBe('mixed');
-    expect((elDoc.waypoints as Array<{ placeKey?: { _ref: string } }>)[0].placeKey?._ref).toBe(
-      'place-known-place-el',
-    );
-    expect((enDoc.waypoints as Array<{ placeKey?: { _ref: string } }>)[0].placeKey?._ref).toBe(
-      'place-known-place-en',
-    );
   });
 });

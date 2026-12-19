@@ -1,115 +1,45 @@
 /*
- * Content API Adapter: Unifies access to content across the local seed dataset
- * and the Sanity Content Lake. Pages request structured content through these
- * boundary functions without coupling to CMS implementation details.
+ * Content API: the single read boundary over the git-tracked Content Archive
+ * in `src/data/`. Pages request structured content through these functions
+ * instead of importing the archive directly, so lookups and derived map data
+ * stay in one place.
  */
 
 import {
-  categories as seedCategories,
-  places as seedPlaces,
-  stories as seedStories,
-  trails as seedTrails,
+  categories as archiveCategories,
+  places as archivePlaces,
+  stories as archiveStories,
+  trails as archiveTrails,
 } from '../data/content';
-import {
-  storyEventSchema,
-  type Category,
-  type Coordinate,
-  type EditorialMetadata,
-  type ImageAsset,
-  type MapData,
-  type MapFeature,
-  type Place,
-  type Story,
-  type Trail,
+import type {
+  Category,
+  Coordinate,
+  EditorialMetadata,
+  ImageAsset,
+  MapData,
+  MapFeature,
+  Place,
+  Story,
+  Trail,
 } from './content';
 import type { Locale } from './locales';
-import { isSanityConfigured, getSanityClient } from './sanity-client';
-import {
-  CATEGORIES_QUERY,
-  PLACES_QUERY,
-  STORIES_QUERY,
-  TRAILS_QUERY,
-  transformSanityCategories,
-  transformSanityPlaces,
-  transformSanityStories,
-  transformSanityTrails,
-  type SanityCategoryDoc,
-  type SanityPlaceDoc,
-  type SanityStoryDoc,
-  type SanityTrailDoc,
-} from './sanity-transform';
 
-export interface ContentDataset {
+export interface ContentArchive {
   places: Place[];
   trails: Trail[];
   stories: Story[];
   categories: Category[];
-  source: 'sanity' | 'seed';
 }
 
-const defaultDataset: ContentDataset = {
-  places: seedPlaces,
-  trails: seedTrails,
-  stories: seedStories,
-  categories: seedCategories,
-  source: 'seed',
+const defaultDataset: ContentArchive = {
+  places: archivePlaces,
+  trails: archiveTrails,
+  stories: archiveStories,
+  categories: archiveCategories,
 };
 
-
-let cachedDataset: ContentDataset | null = null;
-
-export async function fetchSanityContent(): Promise<ContentDataset> {
-  const isDev = Boolean(
-    (typeof process !== 'undefined' && process.env?.NODE_ENV === 'development') ||
-    (typeof import.meta !== 'undefined' && import.meta.env?.DEV),
-  );
-
-  if (cachedDataset && !isDev) {
-    return cachedDataset;
-  }
-  if (!isSanityConfigured()) {
-    if (!isDev) {
-      cachedDataset = defaultDataset;
-    }
-    return defaultDataset;
-  }
-
-  try {
-    const client = getSanityClient();
-    const [rawPlaces, rawTrails, rawStories, rawCategories] = await Promise.all([
-      client.fetch<SanityPlaceDoc[]>(PLACES_QUERY),
-      client.fetch<SanityTrailDoc[]>(TRAILS_QUERY),
-      client.fetch<SanityStoryDoc[]>(STORIES_QUERY),
-      client.fetch<SanityCategoryDoc[]>(CATEGORIES_QUERY),
-    ]);
-
-    const places = rawPlaces?.length ? transformSanityPlaces(rawPlaces) : seedPlaces;
-    const trails = rawTrails?.length ? transformSanityTrails(rawTrails) : seedTrails;
-    const stories = rawStories?.length
-      ? transformSanityStories(rawStories).map((story) =>
-          story.event ? { ...story, event: storyEventSchema.parse(story.event) } : story,
-        )
-      : seedStories;
-    const categories = rawCategories?.length
-      ? transformSanityCategories(rawCategories)
-      : seedCategories;
-
-    cachedDataset = {
-      places,
-      trails,
-      stories,
-      categories,
-      source: rawPlaces?.length ? 'sanity' : 'seed',
-    };
-    return cachedDataset;
-  } catch (error) {
-    console.warn(
-      'Failed to fetch content from Sanity Content Lake, falling back to seed dataset:',
-      error,
-    );
-    cachedDataset = defaultDataset;
-    return defaultDataset;
-  }
+export function getContentArchive(): ContentArchive {
+  return defaultDataset;
 }
 
 export function findPlace(
@@ -168,7 +98,7 @@ export function publicMapData(
   }));
   return {
     schemaVersion: 1,
-    generatedAt: 'seed',
+    generatedAt: 'content-archive',
     places: placeFeatures,
     trails: trailFeatures,
     waypoints: waypointFeatures(locale, placeFeatures, dataset.trails),
@@ -271,7 +201,7 @@ export function getLocalizedEditorialMetadata(
   };
 }
 
-export const categories = seedCategories;
-export const places = seedPlaces;
-export const stories = seedStories;
-export const trails = seedTrails;
+export const categories = archiveCategories;
+export const places = archivePlaces;
+export const stories = archiveStories;
+export const trails = archiveTrails;

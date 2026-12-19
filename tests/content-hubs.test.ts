@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { places, stories, trails } from '../src/data/content';
-import { fetchSanityContent } from '../src/lib/content-api';
+import { getContentArchive } from '../src/lib/content-api';
 import { locales, otherLocale } from '../src/lib/locales';
 import { getCopy } from '../src/lib/ui-copy';
 import { getLocalizedUrlPaths, normalizeTrailingSlash } from '../src/lib/urls';
@@ -131,10 +131,10 @@ describe('Content Hubs & Navigation Contracts', () => {
   /*
    * Places Hub Entity Coverage Contract:
    * Verifies that the places hub iterates over the entire place dataset and generates
-   * direct crawlable anchor links for all seeded and CMS places in both locales.
+   * direct crawlable anchor links for all archived places in both locales.
    */
   it('ensures places hub renders and links every place entity in both locales', async () => {
-    const dataset = await fetchSanityContent();
+    const dataset = getContentArchive();
     const placesTemplate = readFileSync(resolve('src/pages/[locale]/places/index.astro'), 'utf8');
 
     // Template must iterate over places
@@ -156,10 +156,10 @@ describe('Content Hubs & Navigation Contracts', () => {
   /*
    * Trails Hub Entity Coverage Contract:
    * Verifies that the trails hub iterates over the entire trail dataset and generates
-   * direct crawlable anchor links for all seeded and CMS trails in both locales.
+   * direct crawlable anchor links for all archived trails in both locales.
    */
   it('ensures trails hub renders and links every trail entity in both locales', async () => {
-    const dataset = await fetchSanityContent();
+    const dataset = getContentArchive();
     const trailsTemplate = readFileSync(resolve('src/pages/[locale]/trails/index.astro'), 'utf8');
 
     // Template must iterate over trails
@@ -181,10 +181,10 @@ describe('Content Hubs & Navigation Contracts', () => {
   /*
    * Stories Hub Entity Coverage Contract:
    * Verifies that the stories hub iterates over the entire story dataset and generates
-   * direct crawlable anchor links for all seeded and CMS stories in both locales.
+   * direct crawlable anchor links for all archived stories in both locales.
    */
   it('ensures stories hub renders and links every story entity in both locales', async () => {
-    const dataset = await fetchSanityContent();
+    const dataset = getContentArchive();
     const storiesTemplate = readFileSync(resolve('src/pages/[locale]/stories/index.astro'), 'utf8');
 
     // Template must iterate over stories
@@ -270,7 +270,7 @@ describe('Content Hubs & Navigation Contracts', () => {
    * complete canonical tags, and verified links to every entity.
    */
   it('validates built static HTML for all hubs and heading hierarchy when dist/ is present', async () => {
-    const dataset = await fetchSanityContent();
+    const dataset = getContentArchive();
     for (const kind of hubKinds) {
       for (const locale of locales) {
         const htmlPath = resolve(`dist/${locale}/${kind}/index.html`);

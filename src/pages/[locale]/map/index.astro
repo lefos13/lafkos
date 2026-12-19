@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import MapExplorer from '../../../components/MapExplorer';
-import SeedNotice from '../../../components/SeedNotice.astro';
-import { fetchSanityContent, publicMapData } from '../../../lib/content-api';
+import UnverifiedNotice from '../../../components/UnverifiedNotice.astro';
+import { getContentArchive, publicMapData } from '../../../lib/content-api';
 import { locales, otherLocale, type Locale } from '../../../lib/locales';
 import { getCopy } from '../../../lib/ui-copy';
 import { parseMapState } from '../../../lib/map-state';
@@ -12,7 +12,7 @@ export function getStaticPaths() {
 }
 const { locale } = Astro.props as { locale: Locale };
 const ui = getCopy(locale);
-const dataset = await fetchSanityContent();
+const dataset = getContentArchive();
 const categories = dataset.categories;
 const mapData = publicMapData(locale, dataset);
 const other = otherLocale(locale);
@@ -51,7 +51,7 @@ const pageDescription = ui.mapIntro;
       initialState={parseMapState(Astro.url.search)}
     />
     <div class="map-page-notice">
-      <SeedNotice locale={locale} />
+      <UnverifiedNotice locale={locale} />
     </div>
   </section>
 </BaseLayout>
