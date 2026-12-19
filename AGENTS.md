@@ -153,3 +153,19 @@ pnpm --filter @lafkos/studio build  # Verify Sanity Studio builds cleanly
 pnpm build                   # Verify static site builds cleanly
 pnpm test:e2e                # Playwright end-to-end tests
 ```
+
+---
+
+## 6. Agent skills
+
+### Issue tracker
+
+Issues and specs are tracked in GitHub Issues for `lefos13/lafkos` via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five-role vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: root `GLOSSARY.md` (created lazily) plus `docs/adr/`. See `docs/agents/domain.md`.
