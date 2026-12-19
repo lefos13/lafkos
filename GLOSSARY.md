@@ -12,6 +12,10 @@ _Avoid_: Seed, seed dataset, CMS content, dataset
 One bilingual item in the **Content Archive** (a **Place**, **Trail** or **Story**), identified by a stable entity key shared by its Greek and English versions.
 _Avoid_: Document, record
 
+**Unverified entry**:
+An **Entry** whose facts have not yet been checked on the ground; its pages carry a visible verification notice.
+_Avoid_: Seed, seed entry, starter content
+
 **Place**:
 A mapped point of interest (landmark, viewpoint, chapel, spring, venue) in South Pelion.
 

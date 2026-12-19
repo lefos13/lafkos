@@ -28,7 +28,7 @@ unfamiliar field.
 ## Steps
 
 1. Read the neighbouring entries of the same kind in `src/data/content.ts` and match their shape and tone.
-2. Make the edit. Keep `isSeed: true` for anything not verified on the ground.
+2. Make the edit. Keep `isUnverified: true` for anything not verified on the ground.
 3. Run `pnpm test`. Fix whatever entry/field the archive suite names.
 4. For new entries, run `pnpm build` and check the new `/el/` and `/en/` pages render.
 5. Commit with a `feat(content):` or `fix(content):` message.

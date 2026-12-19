@@ -54,7 +54,7 @@ const common = {
   body: localizedParagraphs,
   sources: z.array(sourceSchema).min(1),
   featured: z.boolean(),
-  isSeed: z.boolean(),
+  isUnverified: z.boolean(),
   ...editorial,
 };
 

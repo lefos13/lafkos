@@ -146,7 +146,7 @@ export interface Place extends EditorialMetadata {
   practical: Localized<string[]>;
   sources: Source[];
   featured: boolean;
-  isSeed: boolean;
+  isUnverified: boolean;
 }
 
 export interface Trail extends EditorialMetadata {
@@ -177,7 +177,7 @@ export interface Trail extends EditorialMetadata {
   videoUrl?: string;
   sources: Source[];
   featured: boolean;
-  isSeed: boolean;
+  isUnverified: boolean;
 }
 
 export interface Story extends EditorialMetadata {
@@ -193,7 +193,7 @@ export interface Story extends EditorialMetadata {
   relatedKeys: string[];
   sources: Source[];
   featured: boolean;
-  isSeed: boolean;
+  isUnverified: boolean;
 }
 
 export interface MapFeatureProperties {

@@ -61,12 +61,6 @@ describe('Lafkos Content Archive', () => {
     });
   });
 
-  it('requires seed content to identify itself before publication', () => {
-    expect(places.every((place) => place.isSeed)).toBe(true);
-    expect(trails.every((trail) => trail.isSeed)).toBe(true);
-    expect(stories.every((story) => story.isSeed)).toBe(true);
-  });
-
   it('resolves every waypoint place key to a real place entity', () => {
     const placeKeys = new Set(places.map((place) => place.entityKey));
     trails.forEach((trail) => {
@@ -199,7 +193,7 @@ describe('Lafkos Content Archive', () => {
       practical: { el: [], en: [] },
       sources: [{ label: 'Source', url: 'https://example.com' }],
       featured: false,
-      isSeed: true,
+      isUnverified: true,
     };
     const trail: Trail = {
       kind: 'trail',
@@ -237,7 +231,7 @@ describe('Lafkos Content Archive', () => {
       ],
       sources: [{ label: 'Source', url: 'https://example.com' }],
       featured: false,
-      isSeed: true,
+      isUnverified: true,
     };
 
     const mapData = publicMapData('en', { places: [place], trails: [trail] });

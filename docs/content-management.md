@@ -35,7 +35,7 @@ Every **Place**, **Trail** and **Story** shares:
 - `slug`, `title`, `summary`, `body`, `eyebrow`: localized `{ el, en }`. Greek is the default locale; both are
   required.
 - `sources`: at least one `{ label, url }` citation or mapping reference.
-- `featured`, `isSeed`: curation flags. `isSeed: true` shows a "needs local verification" notice on the page.
+- `featured`, `isUnverified`: curation flags. `isUnverified: true` shows a "needs local verification" notice on the page.
 - Optional editorial metadata: `seo.{el,en}.{title ≤70, description ≤320, socialImage}`, `publishedAt`,
   `modifiedAt` (ISO dates), `author.{el,en}`.
 

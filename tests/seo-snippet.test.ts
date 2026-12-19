@@ -281,7 +281,7 @@ describe('SEO Snippet Helper & Metadata Tuning Contracts', () => {
   /*
    * Built HTML Metadata Audit Contract:
    * Enforces global domain schema max (<=320 chars) across all built indexable HTML pages,
-   * enforces standard <=160 chars on code-owned routes and fallback seed entity pages,
+   * enforces standard <=160 chars on code-owned routes and Content Archive entity pages,
    * excludes non-indexable routes (root redirect and 404), and verifies OG / JSON-LD description parity.
    */
   it('audits all built HTML pages for meta description presence, max-length, and graph alignment', () => {
@@ -343,7 +343,7 @@ describe('SEO Snippet Helper & Metadata Tuning Contracts', () => {
         `Meta description for ${file} exceeds global schema maximum of 320 characters (actual: ${desc.length})`,
       ).toBeLessThanOrEqual(320);
 
-      // 3. Code-owned routes and seed fallback detail pages (current fixtures) must be <= 160 characters
+      // 3. Code-owned routes and Content Archive detail pages (current fixtures) must be <= 160 characters
       const relativeRoute = file.replace(distDir, '').replace(/index\.html$/, '');
       const isCodeOwned = codeOwnedPathPatterns.some((pattern) => pattern.test(relativeRoute));
       if (isCodeOwned) {
@@ -352,10 +352,10 @@ describe('SEO Snippet Helper & Metadata Tuning Contracts', () => {
           `Code-owned page ${file} description must be <= 160 characters (actual: ${desc.length})`,
         ).toBeLessThanOrEqual(160);
       } else {
-        // For current seed entity detail pages without editorial overrides, verify fallback cap
+        // For current entity detail pages without editorial overrides, verify fallback cap
         expect(
           desc.length,
-          `Seed fallback entity page ${file} description must be <= 160 characters (actual: ${desc.length})`,
+          `Entity page ${file} description must be <= 160 characters (actual: ${desc.length})`,
         ).toBeLessThanOrEqual(160);
       }
 

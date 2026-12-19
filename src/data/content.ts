@@ -185,7 +185,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -261,7 +261,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -327,7 +327,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -391,7 +391,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -451,7 +451,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -546,7 +546,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -622,7 +622,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -711,7 +711,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -806,7 +806,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -900,7 +900,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -958,7 +958,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1028,7 +1028,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1108,7 +1108,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1186,7 +1186,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1269,7 +1269,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1337,7 +1337,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1420,7 +1420,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1507,7 +1507,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1594,7 +1594,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1662,7 +1662,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1745,7 +1745,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1834,7 +1834,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1919,7 +1919,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -1977,7 +1977,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2060,7 +2060,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2143,7 +2143,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2234,7 +2234,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2334,7 +2334,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2400,7 +2400,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2487,7 +2487,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2565,7 +2565,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2641,7 +2641,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2703,7 +2703,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2779,7 +2779,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2865,7 +2865,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -2939,7 +2939,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3005,7 +3005,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3092,7 +3092,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3175,7 +3175,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3256,7 +3256,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3343,7 +3343,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3421,7 +3421,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3501,7 +3501,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3577,7 +3577,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3657,7 +3657,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3733,7 +3733,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3818,7 +3818,7 @@ export const places: Place[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3876,7 +3876,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -3942,7 +3942,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -4008,7 +4008,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -4066,7 +4066,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -4128,7 +4128,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'place',
@@ -4215,7 +4215,7 @@ export const places: Place[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
 ];
 
@@ -4435,7 +4435,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -4712,7 +4712,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -5011,7 +5011,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -5995,7 +5995,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -6292,7 +6292,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -6526,7 +6526,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -6890,7 +6890,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -7135,7 +7135,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -8166,7 +8166,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -8403,7 +8403,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -9517,7 +9517,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -10660,7 +10660,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -10890,7 +10890,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -11271,7 +11271,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -11618,7 +11618,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -11934,7 +11934,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -12037,7 +12037,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -12234,7 +12234,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'trail',
@@ -12446,7 +12446,7 @@ export const trails: Trail[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
 ];
 
@@ -12505,7 +12505,7 @@ export const stories: Story[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -12552,7 +12552,7 @@ export const stories: Story[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -12601,7 +12601,7 @@ export const stories: Story[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -12659,7 +12659,7 @@ export const stories: Story[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -12715,7 +12715,7 @@ export const stories: Story[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -12762,7 +12762,7 @@ export const stories: Story[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -12815,7 +12815,7 @@ export const stories: Story[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -12862,7 +12862,7 @@ export const stories: Story[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -12920,7 +12920,7 @@ export const stories: Story[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -12967,7 +12967,7 @@ export const stories: Story[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -13022,7 +13022,7 @@ export const stories: Story[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -13109,7 +13109,7 @@ export const stories: Story[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -13158,7 +13158,7 @@ export const stories: Story[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -13211,7 +13211,7 @@ export const stories: Story[] = [
       },
     ],
     featured: false,
-    isSeed: true,
+    isUnverified: true,
   },
   {
     kind: 'story',
@@ -13272,6 +13272,6 @@ export const stories: Story[] = [
       },
     ],
     featured: true,
-    isSeed: true,
+    isUnverified: true,
   },
 ];

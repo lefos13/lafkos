@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import SeedNotice from '../../../components/SeedNotice.astro';
+import UnverifiedNotice from '../../../components/UnverifiedNotice.astro';
 import ShareActions from '../../../components/ShareActions.astro';
 import ResponsiveImage from '../../../components/ResponsiveImage.astro';
 import {
@@ -113,7 +113,7 @@ const canonicalUrl = getAbsoluteCanonicalUrl(canonicalPath);
             rel="noreferrer">{ui.directions}</a
           >
         </div>
-        {place.isSeed && <SeedNotice locale={locale} />}
+        {place.isUnverified && <UnverifiedNotice locale={locale} />}
         <ShareActions
           locale={locale}
           canonicalUrl={canonicalUrl}

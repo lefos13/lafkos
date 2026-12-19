@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FeatureCard from '../../components/FeatureCard.astro';
 import StoryCard from '../../components/StoryCard.astro';
-import SeedNotice from '../../components/SeedNotice.astro';
+import UnverifiedNotice from '../../components/UnverifiedNotice.astro';
 import {
   featuredPlaces,
   featuredStories,
@@ -391,8 +391,8 @@ const jsonLd = buildHomeJsonLd();
       {stories.map((story) => <StoryCard story={story} locale={locale} />)}
     </div>
   </section>
-  <section class="section container" aria-label={ui.seed}>
-    <SeedNotice locale={locale} />
+  <section class="section container" aria-label={ui.unverified}>
+    <UnverifiedNotice locale={locale} />
   </section>
 </BaseLayout>
 

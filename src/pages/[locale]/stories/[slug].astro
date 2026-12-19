@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import SeedNotice from '../../../components/SeedNotice.astro';
+import UnverifiedNotice from '../../../components/UnverifiedNotice.astro';
 import ShareActions from '../../../components/ShareActions.astro';
 import FeatureCard from '../../../components/FeatureCard.astro';
 import ResponsiveImage from '../../../components/ResponsiveImage.astro';
@@ -138,7 +138,7 @@ const canonicalUrl = getAbsoluteCanonicalUrl(canonicalPath);
       </div>
       <h1 class="story-headline">{story.title[locale]}</h1>
       <p class="story-lede">{story.summary[locale]}</p>
-      {story.isSeed && <SeedNotice locale={locale} />}
+      {story.isUnverified && <UnverifiedNotice locale={locale} />}
       <ShareActions
         locale={locale}
         canonicalUrl={canonicalUrl}

@@ -304,7 +304,7 @@ describe('Structured Data & Safe JSON-LD Contracts', () => {
         relatedKeys: [],
         sources: [{ label: 'Source', url: 'https://example.com' }],
         featured: false,
-        isSeed: true,
+        isUnverified: true,
         seo: {
           el: {
             title: 'Ειδικός Τίτλος SEO',

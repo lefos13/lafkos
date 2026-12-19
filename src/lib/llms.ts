@@ -73,7 +73,7 @@ export function buildLlmsTxt(dataset: ContentArchive): string {
     '## Editorial notes',
     '',
     '- Pages cite their sources in a visible “Sources and documentation” section.',
-    '- Seed entries are marked on the page and should be verified against local archives before citation as definitive history.',
+    '- Unverified entries are marked on the page and should be verified against local archives before citation as definitive history.',
     '- Coordinates use WGS84 longitude/latitude and stay inside the South Pelion bounds [23.08, 39.04, 23.42, 39.32].',
     '',
   ];
