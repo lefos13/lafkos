@@ -5,6 +5,7 @@ import {
   getGeometryBounds,
   haversineDistanceMeters,
   lineDistanceMeters,
+  pointToLineDistanceMeters,
 } from '../src/lib/geometry';
 
 describe('geometry utilities', () => {
@@ -60,5 +61,73 @@ describe('geometry utilities', () => {
       [23.24, 39.17],
       [23.24, 39.17],
     ]);
+  });
+
+  describe('pointToLineDistanceMeters', () => {
+    it('returns zero when the point matches a vertex on the line', () => {
+      const line: Array<[number, number]> = [
+        [23.24, 39.17],
+        [23.26, 39.17],
+      ];
+      expect(pointToLineDistanceMeters([23.24, 39.17], line)).toBe(0);
+      expect(pointToLineDistanceMeters([23.26, 39.17], line)).toBe(0);
+    });
+
+    it('returns perpendicular distance to the interior of a segment', () => {
+      const start: [number, number] = [23.24, 39.17];
+      const end: [number, number] = [23.26, 39.17];
+      const midpoint: [number, number] = [23.25, 39.17];
+      const offset: [number, number] = [23.25, 39.171];
+
+      const toLine = pointToLineDistanceMeters(offset, [start, end]);
+      const toMidpoint = haversineDistanceMeters(offset, midpoint);
+      const toStart = haversineDistanceMeters(offset, start);
+      const toEnd = haversineDistanceMeters(offset, end);
+
+      expect(toLine).toBeCloseTo(toMidpoint, 0);
+      expect(toLine).toBeLessThan(toStart / 4);
+      expect(toLine).toBeLessThan(toEnd / 4);
+    });
+
+    it('clamps to the nearest endpoint when the foot lies outside the segment', () => {
+      const start: [number, number] = [23.24, 39.17];
+      const end: [number, number] = [23.25, 39.17];
+      const beyondEnd: [number, number] = [23.26, 39.171];
+
+      expect(pointToLineDistanceMeters(beyondEnd, [start, end])).toBeCloseTo(
+        haversineDistanceMeters(beyondEnd, end),
+        3,
+      );
+    });
+
+    it('picks the closest segment across a multi-segment line', () => {
+      const line: Array<[number, number]> = [
+        [23.2, 39.17],
+        [23.22, 39.17],
+        [23.22, 39.19],
+        [23.26, 39.19],
+      ];
+      const nearThirdSegment: [number, number] = [23.24, 39.1905];
+      const expected = haversineDistanceMeters(nearThirdSegment, [23.24, 39.19]);
+
+      expect(pointToLineDistanceMeters(nearThirdSegment, line)).toBeCloseTo(expected, 0);
+    });
+
+    it('handles empty, single-point, and zero-length segments', () => {
+      expect(pointToLineDistanceMeters([23.24, 39.17], [])).toBe(Infinity);
+      expect(pointToLineDistanceMeters([23.25, 39.17], [[23.24, 39.17]])).toBeCloseTo(
+        haversineDistanceMeters([23.25, 39.17], [23.24, 39.17]),
+        3,
+      );
+      expect(
+        pointToLineDistanceMeters(
+          [23.25, 39.17],
+          [
+            [23.24, 39.17],
+            [23.24, 39.17],
+          ],
+        ),
+      ).toBeCloseTo(haversineDistanceMeters([23.25, 39.17], [23.24, 39.17]), 3);
+    });
   });
 });

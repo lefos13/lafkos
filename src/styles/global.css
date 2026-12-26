@@ -1341,6 +1341,103 @@ img {
   text-underline-offset: 0.15em;
 }
 
+.nearby-section {
+  padding: 2.5rem 0 4.5rem;
+  border-top: 1px solid var(--line);
+}
+.nearby-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.nearby-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.nearby-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+.nearby-group .eyebrow {
+  margin-bottom: 0.65rem;
+}
+.nearby-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nearby-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  transition:
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+.nearby-item:hover,
+.nearby-item:focus-visible {
+  border-color: var(--sea);
+  transform: translateY(-1px);
+}
+.nearby-item-icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--paper);
+  font-size: 0.85rem;
+}
+.nearby-item-copy {
+  min-width: 0;
+}
+.nearby-item-copy strong,
+.nearby-item-copy small {
+  display: block;
+}
+.nearby-item-copy strong {
+  font-family: Newsreader, Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.nearby-item-copy small {
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nearby-distance {
+  flex-shrink: 0;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--deep-olive);
+  background: var(--limestone);
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 /* Editorial Story Layout & Typography */
 .story-page {
   padding-top: 2rem;
@@ -1733,6 +1830,10 @@ img {
   }
   .prose-layout {
     grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
+  }
+  .nearby-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
   }
   .story-content-grid {
     grid-template-columns: minmax(16rem, 19rem) minmax(0, 1fr);
