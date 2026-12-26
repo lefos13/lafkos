@@ -25,6 +25,62 @@ export function lineDistanceMeters(coordinates: Coordinate[]): number {
   }, 0);
 }
 
+/**
+ * Computes the straight-line distance in meters from a point to the nearest
+ * point along a segment (including interior points, not just endpoints),
+ * using a local equirectangular projection for the foot and haversine for the
+ * final distance.
+ */
+function pointToSegmentDistanceMeters(
+  point: Coordinate,
+  start: Coordinate,
+  end: Coordinate,
+): number {
+  const [pLng, pLat] = point;
+  const [aLng, aLat] = start;
+  const [bLng, bLat] = end;
+
+  if (aLng === bLng && aLat === bLat) {
+    return haversineDistanceMeters(point, start);
+  }
+
+  const refLatRad = (((aLat + bLat) / 2) * Math.PI) / 180;
+  const cosLat = Math.cos(refLatRad);
+
+  const ax = (aLng - pLng) * cosLat;
+  const ay = aLat - pLat;
+  const dx = (bLng - aLng) * cosLat;
+  const dy = bLat - aLat;
+  const segmentLengthSq = dx * dx + dy * dy;
+
+  if (segmentLengthSq === 0) {
+    return haversineDistanceMeters(point, start);
+  }
+
+  const rawT = -(ax * dx + ay * dy) / segmentLengthSq;
+  const t = Math.max(0, Math.min(1, rawT));
+  const closest: Coordinate = [aLng + t * (bLng - aLng), aLat + t * (bLat - aLat)];
+  return haversineDistanceMeters(point, closest);
+}
+
+/**
+ * Returns the shortest straight-line distance in meters from a point to any
+ * point on a polyline (including along segments, not only its vertices).
+ */
+export function pointToLineDistanceMeters(point: Coordinate, coordinates: Coordinate[]): number {
+  if (coordinates.length === 0) return Infinity;
+  if (coordinates.length === 1) return haversineDistanceMeters(point, coordinates[0]);
+
+  let minDistance = Infinity;
+  for (let i = 1; i < coordinates.length; i += 1) {
+    const distance = pointToSegmentDistanceMeters(point, coordinates[i - 1], coordinates[i]);
+    if (distance < minDistance) {
+      minDistance = distance;
+    }
+  }
+  return minDistance;
+}
+
 export function formatDistance(meters: number, locale: 'el' | 'en'): string {
   const kilometers = meters / 1000;
   return (
