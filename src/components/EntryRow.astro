@@ -1,0 +1,159 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+import type { Category, Place, Trail } from '../lib/content';
+import { formatDistance } from '../lib/geometry';
+import type { Locale } from '../lib/locales';
+import { getTrailTypeLabel } from '../lib/trails';
+import { getCopy } from '../lib/ui-copy';
+
+interface Props {
+  entry: Place | Trail;
+  locale: Locale;
+  category?: Category;
+  badge?: string;
+}
+
+const { entry, locale, category, badge } = Astro.props;
+const ui = getCopy(locale);
+
+const href =
+  entry.kind === 'place'
+    ? `/${locale}/places/${entry.slug[locale]}/`
+    : `/${locale}/trails/${entry.slug[locale]}/`;
+
+const image =
+  entry.kind === 'place'
+    ? entry.images[0]
+    : entry.waypoints.find((waypoint) => waypoint.image)?.image;
+
+const routeType = entry.kind === 'trail' ? (entry.routeType ?? 'hiking') : undefined;
+const label =
+  badge ?? (entry.kind === 'trail' ? getTrailTypeLabel(entry, locale) : category?.label[locale]);
+---
+
+<a
+  class:list={[
+    'entry-row',
+    `entry-row--${entry.kind}`,
+    routeType ? `entry-row--${routeType}` : undefined,
+    image ? 'entry-row--has-media' : 'entry-row--no-media',
+  ]}
+  href={href}
+  data-entity-key={entry.entityKey}
+  data-entry-kind={entry.kind}
+  data-category={entry.kind === 'place' ? entry.category : undefined}
+  data-route-type={routeType}
+>
+  <div class="entry-row-media" aria-hidden={!image ? 'true' : undefined}>
+    {
+      image ? (
+        <ResponsiveImage
+          class="entry-row-img"
+          src={image.src}
+          alt={image.alt}
+          preset="featureCard"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <span class="entry-row-icon" aria-hidden="true">
+          {routeType === 'drive' ? (
+            <svg
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 17H3v-5l2-5h14l2 5v5h-2" />
+              <circle cx="7.5" cy="17.5" r="2.5" />
+              <circle cx="16.5" cy="17.5" r="2.5" />
+              <path d="M10 17.5h4" />
+            </svg>
+          ) : routeType === 'mixed' ? (
+            <svg
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="6" cy="19" r="3" />
+              <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+              <circle cx="18" cy="5" r="3" />
+            </svg>
+          ) : entry.kind === 'trail' ? (
+            <svg
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 19 10 5l4 8 3-4 3 10" />
+            </svg>
+          ) : (
+            <svg
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 22s7-7.4 7-12a7 7 0 1 0-14 0c0 4.6 7 12 7 12Z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+          )}
+        </span>
+      )
+    }
+  </div>
+  <div class="entry-row-body">
+    {
+      label && (
+        <p
+          class:list={[
+            'eyebrow',
+            'entry-row-badge',
+            routeType === 'mixed' ? 'entry-row-badge--mixed' : undefined,
+            routeType === 'drive' ? 'entry-row-badge--drive' : undefined,
+          ]}
+        >
+          {label}
+        </p>
+      )
+    }
+    <h3 class="entry-row-title">{entry.title[locale]}</h3>
+    <p class="entry-row-summary">{entry.summary[locale]}</p>
+    {
+      entry.kind === 'trail' && (
+        <dl class="entry-row-metrics">
+          <div class="entry-row-metric">
+            <dt class="sr-only">{ui.distance}</dt>
+            <dd>{formatDistance(entry.distanceMeters, locale)}</dd>
+          </div>
+          <div class="entry-row-metric">
+            <dt class="sr-only">{ui.duration}</dt>
+            <dd>{entry.durationMinutes}′</dd>
+          </div>
+          <div class="entry-row-metric">
+            <dt class="sr-only">{ui.difficulty}</dt>
+            <dd>{ui[entry.difficulty]}</dd>
+          </div>
+        </dl>
+      )
+    }
+  </div>
+</a>
