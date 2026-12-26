@@ -36,8 +36,22 @@ import type {
   MapFeature,
   MapFeatureProperties,
 } from '../lib/content';
-import type { Locale } from '../lib/locales';
-import { parseMapState, serializeMapState, type MapState } from '../lib/map-state';
+import { otherLocale, type Locale } from '../lib/locales';
+import {
+  clearCategories,
+  clearSelection,
+  createEmptyMapState,
+  deriveMapView,
+  parseMapState,
+  reconcileSelection,
+  selectFeatureState,
+  serializeMapState,
+  setQuery,
+  setView,
+  shouldPushHistory,
+  toggleCategory,
+  type MapState,
+} from '../lib/map-state';
 import {
   buildVisiblePointFeatures,
   CLUSTER_MAX_ZOOM,
@@ -273,59 +287,57 @@ export default function MapExplorer({
   const markerCacheRef = useRef<Map<string, MapMarker>>(new Map());
   const visibleLeafKeysRef = useRef<Set<string>>(new Set());
   const popupRef = useRef<MapLibrePopup | null>(null);
-  const stateRef = useRef<MapState>(initialState ?? { categories: [] });
+  const initialMapState = initialState ?? createEmptyMapState();
+  const stateRef = useRef<MapState>(initialMapState);
   const mapDataRef = useRef<MapData>(mapData);
   const [status, setStatus] = useState<MapStatus>('idle');
-  const [state, setState] = useState<MapState>(initialState ?? { categories: [] });
-  const [search, setSearch] = useState('');
-  const [selected, setSelected] = useState<MapFeature | undefined>();
+  const [state, setState] = useState<MapState>(initialMapState);
+  const [searchInput, setSearchInput] = useState(initialMapState.query ?? '');
   const [popupTrigger, setPopupTrigger] = useState(0);
   const [locationState, setLocationState] = useState<'idle' | 'locating' | 'denied'>('idle');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isListHidden, setIsListHidden] = useState(false);
-  const selectedRef = useRef<MapFeature | undefined>(selected);
+  const didHydrateUrlRef = useRef(false);
+  const didFrameInitialRef = useRef(false);
+  const selectFeatureRef = useRef<
+    (feature: MapFeature, scrollList?: boolean, clickedCoord?: Coordinate) => void
+  >(() => {});
   const popupCoordRef = useRef<Coordinate | undefined>(undefined);
-  selectedRef.current = selected;
   stateRef.current = state;
   mapDataRef.current = mapData;
 
-  const allFeatures = useMemo(() => [...mapData.places, ...mapData.trails], [mapData]);
-  const trailVisible = state.categories.length === 0 || state.categories.includes('trail');
-  const visibleFeatures = useMemo(() => {
-    const query = search.trim().toLocaleLowerCase(locale === 'el' ? 'el-GR' : 'en-GB');
-    return allFeatures.filter((feature) => {
-      const categoryMatch =
-        state.categories.length === 0 || state.categories.includes(feature.properties.category);
-      const textMatch =
-        !query ||
-        `${feature.properties.title} ${feature.properties.summary}`
-          .toLocaleLowerCase()
-          .includes(query);
-      return categoryMatch && textMatch;
-    });
-  }, [allFeatures, locale, search, state.categories]);
+  const derived = useMemo(() => deriveMapView(state, mapData, locale), [locale, mapData, state]);
+  const trailVisible = derived.trailsVisible;
+  const visibleFeatures = derived.visibleFeatures;
+  const selection = derived.selection;
+  const selected = selection.feature;
+  const selectedTrail = selection.trail;
+  const selectedRef = useRef<MapFeature | undefined>(selected);
+  const selectedTrailRef = useRef<MapFeature | undefined>(selectedTrail);
+  selectedRef.current = selected;
+  selectedTrailRef.current = selectedTrail;
 
-  function writeState(next: MapState) {
-    setState(next);
-    if (typeof window !== 'undefined') {
-      window.history.replaceState(
-        null,
-        '',
-        `${window.location.pathname}${serializeMapState(next)}`,
-      );
+  function writeState(next: MapState, options?: { history?: 'push' | 'replace' | 'none' }) {
+    const reconciled = reconcileSelection(next, mapDataRef.current);
+    const historyMode = options?.history ?? 'replace';
+    stateRef.current = reconciled;
+    setState(reconciled);
+    if (typeof window !== 'undefined' && historyMode !== 'none') {
+      const nextUrl = `${window.location.pathname}${serializeMapState(reconciled)}`;
+      if (historyMode === 'push') {
+        window.history.pushState(null, '', nextUrl);
+      } else {
+        window.history.replaceState(null, '', nextUrl);
+      }
     }
   }
 
   function selectFeature(feature: MapFeature, scrollList = false, clickedCoord?: Coordinate) {
-    setSelected(feature);
+    const prev = stateRef.current;
+    const next = selectFeatureState(prev, feature);
     popupCoordRef.current = clickedCoord;
-    setPopupTrigger((prev) => prev + 1);
-    const next = {
-      ...state,
-      place: feature.properties.kind === 'place' ? feature.properties.entityKey : undefined,
-      trail: feature.properties.kind === 'trail' ? feature.properties.entityKey : undefined,
-    };
-    writeState(next);
+    setPopupTrigger((p) => p + 1);
+    writeState(next, { history: shouldPushHistory(prev, next) ? 'push' : 'replace' });
     const motionDuration = prefersReducedMotion() ? 0 : 650;
     if (mapRef.current) {
       const map = mapRef.current;
@@ -358,7 +370,11 @@ export default function MapExplorer({
     }
     if (scrollList && listRef.current) {
       const list = listRef.current;
-      const itemElem = document.getElementById(`map-item-${feature.properties.entityKey}`);
+      const listKey =
+        feature.properties.kind === 'waypoint' && feature.properties.parentKey
+          ? feature.properties.parentKey
+          : feature.properties.entityKey;
+      const itemElem = document.getElementById(`map-item-${listKey}`);
       if (itemElem) {
         const itemTop = itemElem.offsetTop - list.offsetTop;
         const itemBottom = itemTop + itemElem.offsetHeight;
@@ -371,6 +387,7 @@ export default function MapExplorer({
       }
     }
   }
+  selectFeatureRef.current = selectFeature;
   function toggleFullscreen() {
     setIsFullscreen((prev) => {
       const next = !prev;
@@ -453,6 +470,13 @@ export default function MapExplorer({
 
   useEffect(() => {
     if (!mapElement.current || mapRef.current) return undefined;
+    if (!didHydrateUrlRef.current && typeof window !== 'undefined' && window.location.search) {
+      didHydrateUrlRef.current = true;
+      const parsed = reconcileSelection(parseMapState(window.location.search), mapDataRef.current);
+      stateRef.current = parsed;
+      setState(parsed);
+      setSearchInput(parsed.query ?? '');
+    }
     setStatus('loading');
     const pmtilesUrl = import.meta.env.PUBLIC_MAP_PMTILES_URL;
     if (pmtilesUrl) {
@@ -469,8 +493,8 @@ export default function MapExplorer({
         _prev: StyleSpecification | undefined,
         next: StyleSpecification | undefined,
       ) => (next ? sanitizeStyle(next) : (next as unknown as StyleSpecification)),
-      center: initialState?.view?.center ?? defaultCenter,
-      zoom: initialState?.view?.zoom ?? defaultZoom,
+      center: stateRef.current.view?.center ?? defaultCenter,
+      zoom: stateRef.current.view?.zoom ?? defaultZoom,
       maxBounds: [
         [23.08, 39.04],
         [23.42, 39.32],
@@ -527,9 +551,11 @@ export default function MapExplorer({
         });
       }
       if (!map.getSource('lafkos-trails')) {
+        const showTrails =
+          stateRef.current.categories.length === 0 || stateRef.current.categories.includes('trail');
         map.addSource('lafkos-trails', {
           type: 'geojson',
-          data: featureCollection(mapData.trails) as never,
+          data: featureCollection(showTrails ? mapDataRef.current.trails : []) as never,
         });
       }
       if (!map.getLayer('lafkos-trails-casing')) {
@@ -708,7 +734,11 @@ export default function MapExplorer({
         })[0];
         const entityKey = feature?.properties?.entityKey;
         if (!hoveredSource) return;
-        if (entityKey && entityKey !== selectedRef.current?.properties.entityKey) {
+        if (
+          entityKey &&
+          entityKey !== selectedRef.current?.properties.entityKey &&
+          entityKey !== selectedTrailRef.current?.properties.entityKey
+        ) {
           const match = mapDataRef.current.trails.find((t) => t.properties.entityKey === entityKey);
           if (match) {
             hoveredSource.setData(featureCollection([match]) as never);
@@ -738,11 +768,7 @@ export default function MapExplorer({
           visibleLeafKeysRef.current,
         );
         if (nearbyMarker) {
-          if (nearbyMarker.properties.kind === 'place') {
-            selectFeature(nearbyMarker, true);
-          } else {
-            setSelected(nearbyMarker);
-          }
+          selectFeatureRef.current(nearbyMarker, true);
           return;
         }
 
@@ -760,7 +786,7 @@ export default function MapExplorer({
             (trail) => trail.properties.entityKey === feature.properties.entityKey,
           );
           if (match) {
-            selectFeature(match, true, [event.lngLat.lng, event.lngLat.lat]);
+            selectFeatureRef.current(match, true, [event.lngLat.lng, event.lngLat.lat]);
           }
         }
       };
@@ -776,11 +802,7 @@ export default function MapExplorer({
           visibleLeafKeysRef.current,
         );
         if (nearbyMarker) {
-          if (nearbyMarker.properties.kind === 'place') {
-            selectFeature(nearbyMarker, true);
-          } else {
-            setSelected(nearbyMarker);
-          }
+          selectFeatureRef.current(nearbyMarker, true);
         }
       };
 
@@ -792,39 +814,11 @@ export default function MapExplorer({
       });
       map.on('click', handleMapClick);
 
-      const targetTrailKey = stateRef.current?.trail ?? initialState?.trail;
-      const targetPlaceKey = stateRef.current?.place ?? initialState?.place;
-      const hasExplicitView = Boolean(stateRef.current?.view ?? initialState?.view);
-
-      if (targetTrailKey && !hasExplicitView) {
-        const targetTrail = mapDataRef.current.trails.find(
-          (t) => t.properties.entityKey === targetTrailKey,
-        );
-        if (targetTrail) {
-          const bounds = getGeometryBounds(targetTrail.geometry);
-          if (bounds) {
-            map.fitBounds(bounds, {
-              padding: { top: 60, bottom: 60, left: 60, right: 60 },
-              maxZoom: 15.5,
-              duration: 0,
-            });
-          }
-        }
-      } else if (targetPlaceKey && !hasExplicitView) {
-        const targetPlace = mapDataRef.current.places.find(
-          (p) => p.properties.entityKey === targetPlaceKey,
-        );
-        if (targetPlace && targetPlace.geometry.type === 'Point') {
-          map.setCenter(targetPlace.geometry.coordinates);
-          map.setZoom(POINT_FOCUS_ZOOM);
-        }
-      }
       map.on('moveend', () => {
         const center = map.getCenter();
-        writeState({
-          ...stateRef.current,
-          view: { center: [center.lng, center.lat], zoom: map.getZoom() },
-        });
+        writeState(
+          setView(stateRef.current, { center: [center.lng, center.lat], zoom: map.getZoom() }),
+        );
       });
     });
     mapRef.current = map;
@@ -869,12 +863,12 @@ export default function MapExplorer({
     if (!map || status !== 'ready') return;
     const selectedSource = map.getSource('lafkos-selected-trail') as GeoJSONSource | undefined;
     if (!selectedSource) return;
-    if (selected && selected.properties.kind === 'trail') {
-      selectedSource.setData(featureCollection([selected]) as never);
+    if (selectedTrail) {
+      selectedSource.setData(featureCollection([selectedTrail]) as never);
     } else {
       selectedSource.setData(featureCollection([]) as never);
     }
-  }, [selected, status]);
+  }, [selectedTrail, status]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -883,7 +877,7 @@ export default function MapExplorer({
     if (hoveredSource) {
       hoveredSource.setData(featureCollection([]) as never);
     }
-  }, [selected, status]);
+  }, [selected, selectedTrail, status]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -1099,8 +1093,7 @@ export default function MapExplorer({
           markerButton.type = 'button';
           markerButton.addEventListener('click', (event) => {
             event.stopPropagation();
-            if (feature.properties.kind === 'place') selectFeature(feature, true);
-            else setSelected(feature);
+            selectFeatureRef.current(feature, true);
           });
           const stopEvent = (event: Event) => event.stopPropagation();
           markerButton.addEventListener('mousedown', stopEvent);
@@ -1314,40 +1307,73 @@ export default function MapExplorer({
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (window.location.search) {
-      const parsed = parseMapState(window.location.search);
-      setState(parsed);
+    const handlePopState = () => {
+      const parsed = reconcileSelection(parseMapState(window.location.search), mapDataRef.current);
       stateRef.current = parsed;
+      setState(parsed);
+      setSearchInput(parsed.query ?? '');
       if (parsed.trail || parsed.place) {
         setPopupTrigger((prev) => prev + 1);
-        if (mapRef.current && status === 'ready' && !parsed.view) {
-          const map = mapRef.current;
-          const targetKey = parsed.trail ?? parsed.place;
-          const targetFeature = allFeatures.find((f) => f.properties.entityKey === targetKey);
-          if (targetFeature) {
-            if (targetFeature.geometry.type === 'Point') {
-              map.setCenter(targetFeature.geometry.coordinates);
-              map.setZoom(POINT_FOCUS_ZOOM);
-            } else {
-              const bounds = getGeometryBounds(targetFeature.geometry);
-              if (bounds) {
-                map.fitBounds(bounds, {
-                  padding: { top: 60, bottom: 60, left: 60, right: 60 },
-                  maxZoom: 15.5,
-                  duration: 0,
-                });
-              }
-            }
+      }
+      const map = mapRef.current;
+      if (!map || status !== 'ready') return;
+      if (parsed.view) {
+        map.jumpTo({ center: parsed.view.center, zoom: parsed.view.zoom });
+      } else if (parsed.trail || parsed.place) {
+        const target =
+          mapDataRef.current.places.find((p) => p.properties.entityKey === parsed.place) ??
+          mapDataRef.current.trails.find((t) => t.properties.entityKey === parsed.trail);
+        if (target?.geometry.type === 'Point') {
+          map.setCenter(target.geometry.coordinates);
+          map.setZoom(POINT_FOCUS_ZOOM);
+        } else if (target) {
+          const bounds = getGeometryBounds(target.geometry);
+          if (bounds) {
+            map.fitBounds(bounds, {
+              padding: { top: 60, bottom: 60, left: 60, right: 60 },
+              maxZoom: 15.5,
+              duration: 0,
+            });
           }
         }
       }
-    }
-  }, [allFeatures, status]);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [status]);
 
   useEffect(() => {
-    const selectedKey = state.place ?? state.trail;
-    setSelected(allFeatures.find((feature) => feature.properties.entityKey === selectedKey));
-  }, [allFeatures, state.place, state.trail]);
+    if (status !== 'ready' || didFrameInitialRef.current || !mapRef.current) return;
+    didFrameInitialRef.current = true;
+    const current = stateRef.current;
+    if (current.view || (!current.trail && !current.place)) return;
+    const map = mapRef.current;
+    const target =
+      mapDataRef.current.places.find((p) => p.properties.entityKey === current.place) ??
+      mapDataRef.current.trails.find((t) => t.properties.entityKey === current.trail);
+    if (!target) return;
+    if (target.geometry.type === 'Point') {
+      map.setCenter(target.geometry.coordinates);
+      map.setZoom(POINT_FOCUS_ZOOM);
+    } else {
+      const bounds = getGeometryBounds(target.geometry);
+      if (bounds) {
+        map.fitBounds(bounds, {
+          padding: { top: 60, bottom: 60, left: 60, right: 60 },
+          maxZoom: 15.5,
+          duration: 0,
+        });
+      }
+    }
+  }, [status]);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const targetHref = `/${otherLocale(locale)}/map/${serializeMapState(state)}`;
+    document.querySelectorAll<HTMLAnchorElement>('[data-locale-switch]').forEach((link) => {
+      link.setAttribute('href', targetHref);
+    });
+  }, [locale, state]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -1369,7 +1395,12 @@ export default function MapExplorer({
       coordinates = geometry.coordinates[0][0];
     }
     const category = categories.find((c) => c.id === selected.properties.category);
-    const link = detailUrl(locale, selected.properties);
+    const link = detailUrl(
+      locale,
+      selected.properties.kind === 'waypoint' && selectedTrail
+        ? selectedTrail.properties
+        : selected.properties,
+    );
 
     const thumbRaw = selected.properties.thumbnail;
     const thumbUrl = thumbRaw
@@ -1433,14 +1464,13 @@ export default function MapExplorer({
     const onClose = () => {
       if (popupRef.current === popup) {
         popupRef.current = null;
-        setSelected(undefined);
-        writeState({ ...stateRef.current, place: undefined, trail: undefined });
+        writeState(clearSelection(stateRef.current));
       }
     };
     popup.on('close', onClose);
 
     popupRef.current = popup;
-  }, [categories, locale, selected, status, popupTrigger]);
+  }, [categories, locale, selected, selectedTrail, status, popupTrigger]);
 
   return (
     <section
@@ -1458,8 +1488,12 @@ export default function MapExplorer({
             className="map-search"
             type="search"
             placeholder={ui.search}
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            value={searchInput}
+            onChange={(event) => {
+              const value = event.target.value;
+              setSearchInput(value);
+              writeState(setQuery(stateRef.current, value));
+            }}
           />
           <span aria-hidden="true">⌕</span>
         </div>
@@ -1498,7 +1532,7 @@ export default function MapExplorer({
         <button
           className={`filter-chip ${state.categories.length === 0 ? 'is-active' : ''}`}
           type="button"
-          onClick={() => writeState({ ...state, categories: [] })}
+          onClick={() => writeState(clearCategories(stateRef.current))}
           aria-pressed={state.categories.length === 0}
         >
           {ui.all}
@@ -1508,14 +1542,7 @@ export default function MapExplorer({
             className={`filter-chip ${state.categories.includes(category.id) ? 'is-active' : ''}`}
             type="button"
             key={category.id}
-            onClick={() =>
-              writeState({
-                ...state,
-                categories: state.categories.includes(category.id)
-                  ? state.categories.filter((id) => id !== category.id)
-                  : [...state.categories, category.id],
-              })
-            }
+            onClick={() => writeState(toggleCategory(stateRef.current, category.id))}
             aria-pressed={state.categories.includes(category.id)}
           >
             <span aria-hidden="true">{category.icon}</span> {category.label[locale]}
@@ -1538,6 +1565,21 @@ export default function MapExplorer({
           {locationState === 'denied' && (
             <div className="map-location-note" role="status">
               {ui.locateDenied}
+            </div>
+          )}
+          {selection.notFoundKey && (
+            <div className="map-not-found-note" role="status">
+              <span>
+                {selection.notFoundKind === 'trail' ? ui.mapNotFoundTrail : ui.mapNotFoundPlace}
+              </span>
+              <button
+                type="button"
+                className="map-not-found-dismiss"
+                onClick={() => writeState(clearSelection(stateRef.current))}
+                aria-label={ui.mapNotFoundDismiss}
+              >
+                ×
+              </button>
             </div>
           )}
           <div className="map-credit">© OpenStreetMap contributors · MapLibre</div>
@@ -1568,7 +1610,9 @@ export default function MapExplorer({
           </div>
           <div className="map-result-list" id="map-result-list" ref={listRef}>
             {visibleFeatures.map((feature) => {
-              const active = selected?.properties.entityKey === feature.properties.entityKey;
+              const active =
+                selected?.properties.entityKey === feature.properties.entityKey ||
+                selectedTrail?.properties.entityKey === feature.properties.entityKey;
               const category = categories.find((item) => item.id === feature.properties.category);
               return (
                 <article
