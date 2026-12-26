@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const port = Number(process.env.E2E_PORT) || 4321;
+const baseURL = `http://localhost:${port}`;
+
 export default defineConfig({
   testDir: './tests/e2e',
   /* A single worker keeps the first Vite dependency optimization deterministic
@@ -8,13 +11,13 @@ export default defineConfig({
   fullyParallel: true,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:4321',
+    baseURL,
     trace: 'on-first-retry',
   },
   webServer: {
-    command: 'ASTRO_DEV_BACKGROUND=0 pnpm dev --host',
-    url: 'http://localhost:4321',
-    reuseExistingServer: true,
+    command: `ASTRO_DEV_BACKGROUND=0 pnpm dev --host --port ${port}`,
+    url: baseURL,
+    reuseExistingServer: false,
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },

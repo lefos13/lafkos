@@ -192,9 +192,14 @@ const navTimelineLabel = locale === 'el' ? 'Χρονολόγιο' : 'Timeline';
           <a href={`/${locale}/timeline/`}>{navTimelineLabel}</a>
           <a href={`/${locale}/visit/`}>{ui.navVisit}</a>
           <a href={`/${locale}/about/`}>{ui.navAbout}</a>
-          <a class="language-link" href={alternatePath}>{ui.language}</a>
+          <a class="language-link" href={alternatePath} data-locale-switch>{ui.language}</a>
         </nav>
-        <a class="mobile-lang-link" href={alternatePath} aria-label={ui.language}>
+        <a
+          class="mobile-lang-link"
+          href={alternatePath}
+          aria-label={ui.language}
+          data-locale-switch
+        >
           {alternateLocale.toUpperCase()}
         </a>
       </header>
@@ -216,7 +221,7 @@ const navTimelineLabel = locale === 'el' ? 'Χρονολόγιο' : 'Timeline';
             <a href={`/${locale}/about/`}>{ui.navAbout}</a>
             <a href={`/${locale}/privacy/`}>{ui.privacyTitle}</a>
             <a href={`/${locale}/accessibility/`}>{ui.accessibilityTitle}</a>
-            <a href={alternatePath}>{ui.language}</a>
+            <a href={alternatePath} data-locale-switch>{ui.language}</a>
           </nav>
         </div>
       </footer>

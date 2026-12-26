@@ -393,3 +393,66 @@ test('keyboard navigation cycles through share action controls with visible focu
   const copyBtn = page.locator('.share-btn--copy');
   await expect(copyBtn).toBeFocused();
 });
+
+test('selecting a trail keeps active category filters and language switch carries state', async ({
+  page,
+}) => {
+  await page.goto('/el/map/?categories=heritage,trail');
+  const mapRegion = page.locator('.map-explorer');
+  await expect(mapRegion).toBeVisible();
+  const mapCanvas = page.locator('.map-canvas .maplibregl-canvas');
+  await expect(mapCanvas).toBeVisible();
+
+  // Select a trail with both heritage and trail filters active
+  const trailButton = page.locator('.map-result-button').first();
+  await trailButton.click();
+
+  // Filter chips must keep both heritage and trail active in the URL
+  await expect(page).toHaveURL(/categories=heritage%2Ctrail|categories=heritage,trail/);
+
+  // Language switch must carry the current map state to English
+  const langLink = page.locator('footer [data-locale-switch], header .language-link').first();
+  await expect(langLink).toHaveAttribute('href', /\/en\/map\/\?.*categories=heritage/);
+
+  // Toggling off the trail category closes a selected trail (or place if selected)
+  await mapRegion.getByRole('button', { name: 'Διαδρομές' }).click();
+  await expect(page).not.toHaveURL(/trail=/);
+});
+
+test('clicking a trail line keeps active category filters', async ({ page }) => {
+  // Open the map focused on a trail with both heritage and trail filters active
+  await page.goto('/el/map/?categories=heritage,trail&trail=lafkos-paltsi-drive');
+  const mapCanvas = page.locator('.map-canvas .maplibregl-canvas');
+  await expect(mapCanvas).toBeVisible();
+
+  // Close the initial popover so we can tap the trail line directly in the center
+  const closeBtn = page.locator('.maplibregl-popup-close-button');
+  await expect(closeBtn).toBeVisible();
+  await closeBtn.click();
+  await expect(closeBtn).toBeHidden();
+
+  const box = await mapCanvas.boundingBox();
+  expect(box).not.toBeNull();
+  if (box) {
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  }
+
+  // The active heritage filter must NOT be discarded by the map load click handler
+  const url = new URL(page.url());
+  expect(url.searchParams.get('categories')).toBe('heritage,trail');
+});
+
+test('unknown place or trail link shows a localized not-found message', async ({ page }) => {
+  await page.goto('/el/map/?place=unknown-place-key');
+  const note = page.locator('.map-not-found-note');
+  await expect(note).toBeVisible();
+  await expect(note).toContainText('Το σημείο που ζητήσατε δεν βρέθηκε στον χάρτη.');
+  await note.locator('.map-not-found-dismiss').click();
+  await expect(note).toBeHidden();
+  await expect(page).not.toHaveURL(/place=/);
+
+  await page.goto('/en/map/?trail=unknown-trail-key');
+  const trailNote = page.locator('.map-not-found-note');
+  await expect(trailNote).toBeVisible();
+  await expect(trailNote).toContainText('The trail you linked to was not found on the map.');
+});
