@@ -33,8 +33,9 @@ for (const locale of ['el', 'en'] as const) {
     expect(await hikeEntries.count()).toBeGreaterThan(0);
     expect(await driveEntries.count()).toBeGreaterThan(0);
 
-    // Mixed trails appear inside Hikes with their own distinct label.
-    const mixedEntries = hikesSection.locator('a.entry-row[data-route-type="mixed"]');
+    // Mixed trails (drives with a short walk at the end) appear inside Drives with their own distinct label.
+    await expect(hikesSection.locator('a.entry-row[data-route-type="mixed"]')).toHaveCount(0);
+    const mixedEntries = drivesSection.locator('a.entry-row[data-route-type="mixed"]');
     expect(await mixedEntries.count()).toBeGreaterThan(0);
     await expect(mixedEntries.first()).toContainText(copy.mixed);
 

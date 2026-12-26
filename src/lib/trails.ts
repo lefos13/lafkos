@@ -12,7 +12,7 @@ export function groupTrails(trails: Trail[]): GroupedTrails {
   const drives: Trail[] = [];
 
   for (const trail of trails) {
-    if (trail.routeType === 'drive') {
+    if (trail.routeType === 'drive' || trail.routeType === 'mixed') {
       drives.push(trail);
     } else {
       hikes.push(trail);

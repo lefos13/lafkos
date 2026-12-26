@@ -8,16 +8,20 @@ import { getCopy } from '../src/lib/ui-copy';
 import { getTrailTypeLabel, groupTrails } from '../src/lib/trails';
 
 describe('groupTrails', () => {
-  it('places hiking and mixed trails in hikes and drive trails in drives', () => {
+  it('places hiking trails in hikes and drive and mixed trails in drives', () => {
     const { trails } = getContentArchive();
     const { hikes, drives } = groupTrails(trails);
 
     expect(hikes.length + drives.length).toBe(trails.length);
-    expect(hikes.some((trail) => trail.routeType === 'hiking')).toBe(true);
-    expect(hikes.some((trail) => trail.routeType === 'mixed')).toBe(true);
-    expect(hikes.every((trail) => trail.routeType !== 'drive')).toBe(true);
-    expect(drives.length).toBeGreaterThan(0);
-    expect(drives.every((trail) => trail.routeType === 'drive')).toBe(true);
+    expect(hikes.length).toBeGreaterThan(0);
+    expect(hikes.every((trail) => trail.routeType !== 'drive' && trail.routeType !== 'mixed')).toBe(
+      true,
+    );
+    expect(drives.some((trail) => trail.routeType === 'drive')).toBe(true);
+    expect(drives.some((trail) => trail.routeType === 'mixed')).toBe(true);
+    expect(
+      drives.every((trail) => trail.routeType === 'drive' || trail.routeType === 'mixed'),
+    ).toBe(true);
   });
 
   it('treats trails without an explicit routeType as hikes', () => {
@@ -95,24 +99,25 @@ describe('trails hub built HTML', () => {
 
       for (const trail of hikes) {
         const href = `/${locale}/trails/${trail.slug[locale]}/`;
-        expect(hikesSection, `Expected hike/mixed ${href} in Hikes section`).toContain(href);
-        expect(drivesSection, `Did not expect hike/mixed ${href} in Drives section`).not.toContain(
-          href,
-        );
+        expect(hikesSection, `Expected hike ${href} in Hikes section`).toContain(href);
+        expect(drivesSection, `Did not expect hike ${href} in Drives section`).not.toContain(href);
       }
 
       for (const trail of drives) {
         const href = `/${locale}/trails/${trail.slug[locale]}/`;
-        expect(drivesSection, `Expected drive ${href} in Drives section`).toContain(href);
-        expect(hikesSection, `Did not expect drive ${href} in Hikes section`).not.toContain(href);
+        expect(drivesSection, `Expected drive/mixed ${href} in Drives section`).toContain(href);
+        expect(hikesSection, `Did not expect drive/mixed ${href} in Hikes section`).not.toContain(
+          href,
+        );
       }
 
-      const mixedTrails = hikes.filter((t) => t.routeType === 'mixed');
+      const mixedTrails = drives.filter((t) => t.routeType === 'mixed');
+      expect(mixedTrails.length).toBeGreaterThan(0);
       for (const trail of mixedTrails) {
         const href = `/${locale}/trails/${trail.slug[locale]}/`;
-        const entryStart = hikesSection.indexOf(`href="${href}"`);
-        const entryEnd = hikesSection.indexOf('</a>', entryStart);
-        const entryHtml = hikesSection.slice(entryStart, entryEnd);
+        const entryStart = drivesSection.indexOf(`href="${href}"`);
+        const entryEnd = drivesSection.indexOf('</a>', entryStart);
+        const entryHtml = drivesSection.slice(entryStart, entryEnd);
         expect(entryHtml).toContain(getTrailTypeLabel(trail, locale).replaceAll('&', '&amp;'));
       }
 

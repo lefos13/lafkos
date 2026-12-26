@@ -12,8 +12,9 @@ import { buildHubJsonLd } from '../../../lib/structured-data';
  * Trails Content Hub:
  * Crawlable bilingual index route for historic stone paths, mountain kalderimia,
  * coastal walking trails, and scenic drives around Lafkos and South Pelion.
- * Trails are separated into Hikes (including mixed trails with their own label)
- * and Drives so visitors never mistake a drive for a walk.
+ * Trails are separated into Hikes and Drives (including mixed trails that drive
+ * most of the way and end with a short walk, keeping their own label) so
+ * visitors never mistake a drive for a walk.
  */
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale }, props: { locale } }));
