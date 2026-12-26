@@ -28,10 +28,15 @@ export const copy = {
     placesIntro:
       'Ανακαλύψτε ιστορικά κτίρια, παραδοσιακές κρήνες, μουσεία, πλατείες και σημεία ενδιαφέροντος στον Λαύκο και το Νότιο Πήλιο.',
     placesListHeading: 'Όλα τα μέρη και σημεία ενδιαφέροντος',
-    trailsTitle: 'Πεζοπορικές διαδρομές και μονοπάτια',
+    trailsTitle: 'Πεζοπορικές και οδικές διαδρομές',
     trailsIntro:
-      'Περπατήστε στα ιστορικά καλντερίμια και τα μονοπάτια που συνδέουν τον Λαύκο με τον Παγασητικό, το Αιγαίο και τα γύρω χωριά.',
+      'Εξερευνήστε τα ιστορικά καλντερίμια, τα πεζοπορικά μονοπάτια και τις οδικές διαδρομές που συνδέουν τον Λαύκο με τον Παγασητικό, το Αιγαίο και τα γύρω χωριά.',
     trailsListHeading: 'Όλες οι διαδρομές και μονοπάτια',
+    trailsHikesHeading: 'Πεζοπορικές διαδρομές',
+    trailsDrivesHeading: 'Οδικές διαδρομές',
+    trailTypeHiking: 'Πεζοπορική διαδρομή',
+    trailTypeMixed: 'Μικτή διαδρομή',
+    trailTypeDrive: 'Οδική διαδρομή',
     storiesTitle: 'Ιστορίες και παραδόσεις του τόπου',
     storiesIntro:
       'Μαρτυρίες, ιστορικά κείμενα, τοπικές παραδόσεις και εποχικές αφηγήσεις για τη ζωή και την κληρονομιά του Λαύκου.',
@@ -135,10 +140,15 @@ export const copy = {
     placesIntro:
       'Explore historic buildings, stone fountains, museums, traditional squares, and cultural landmarks across Lafkos and South Pelion.',
     placesListHeading: 'All places and landmarks',
-    trailsTitle: 'Hiking Trails and Walking Paths',
+    trailsTitle: 'Hiking Trails and Drives',
     trailsIntro:
-      'Walk the historic stone-paved kalderimia and walking routes connecting Lafkos to the Pagasetic Gulf, the Aegean Sea, and neighboring villages.',
+      'Explore the historic stone-paved kalderimia, hiking trails, and scenic drives connecting Lafkos to the Pagasetic Gulf, the Aegean Sea, and neighboring villages.',
     trailsListHeading: 'All trails and routes',
+    trailsHikesHeading: 'Hikes',
+    trailsDrivesHeading: 'Drives',
+    trailTypeHiking: 'Hike',
+    trailTypeMixed: 'Drive & walk',
+    trailTypeDrive: 'Drive route',
     storiesTitle: 'Stories and Heritage of Lafkos',
     storiesIntro:
       'Oral histories, archival records, local traditions, and seasonal narratives about life and heritage in Lafkos.',

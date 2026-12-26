@@ -1,17 +1,20 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import FeatureCard from '../../../components/FeatureCard.astro';
+import EntryRow from '../../../components/EntryRow.astro';
 import UnverifiedNotice from '../../../components/UnverifiedNotice.astro';
 import { getContentArchive } from '../../../lib/content-api';
 import { locales, otherLocale, type Locale } from '../../../lib/locales';
+import { groupTrails } from '../../../lib/trails';
 import { getCopy } from '../../../lib/ui-copy';
 import { buildHubJsonLd } from '../../../lib/structured-data';
 
 /*
  * Trails Content Hub:
  * Crawlable bilingual index route for historic stone paths, mountain kalderimia,
- * and coastal walking routes around Lafkos and South Pelion. Renders direct
- * anchor links to every trail detail page for indexing and natural discovery.
+ * coastal walking trails, and scenic drives around Lafkos and South Pelion.
+ * Trails are separated into Hikes and Drives (including mixed trails that drive
+ * most of the way and end with a short walk, keeping their own label) so
+ * visitors never mistake a drive for a walk.
  */
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale }, props: { locale } }));
@@ -22,6 +25,7 @@ const ui = getCopy(locale);
 const other = otherLocale(locale);
 const dataset = getContentArchive();
 const trails = dataset.trails;
+const { hikes, drives } = groupTrails(trails);
 const category = dataset.categories.find((c) => c.id === 'trail');
 
 const pageTitle = ui.trailsTitle;
@@ -63,12 +67,27 @@ const jsonLd = buildHubJsonLd({
       <h1 class="page-title">{pageTitle}</h1>
       <p class="lede">{pageDescription}</p>
     </header>
-    <section class="hub-collection" aria-labelledby="trails-list-heading">
-      <h2 id="trails-list-heading" class="sr-only">{ui.trailsListHeading}</h2>
-      <div class="card-grid" style="margin-top: 2.5rem;">
-        {trails.map((trail) => <FeatureCard entry={trail} locale={locale} category={category} />)}
+
+    <section class="hub-collection hub-collection--compact" aria-labelledby="trails-hikes-heading">
+      <h2 id="trails-hikes-heading" class="section-title trails-group-heading">
+        {ui.trailsHikesHeading}
+        <span class="trails-group-count">({hikes.length})</span>
+      </h2>
+      <div class="card-grid">
+        {hikes.map((trail) => <EntryRow entry={trail} locale={locale} category={category} />)}
       </div>
     </section>
+
+    <section class="hub-collection hub-collection--compact" aria-labelledby="trails-drives-heading">
+      <h2 id="trails-drives-heading" class="section-title trails-group-heading">
+        {ui.trailsDrivesHeading}
+        <span class="trails-group-count">({drives.length})</span>
+      </h2>
+      <div class="card-grid">
+        {drives.map((trail) => <EntryRow entry={trail} locale={locale} category={category} />)}
+      </div>
+    </section>
+
     <section class="section" aria-label={ui.unverified} style="margin-top: 4rem;">
       <UnverifiedNotice locale={locale} />
     </section>
