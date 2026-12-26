@@ -14,6 +14,7 @@ import { getCopy } from '../../../lib/ui-copy';
 import type { Place } from '../../../lib/content';
 import { parseYouTubeVideoId } from '../../../lib/video';
 import { buildPlaceJsonLd, formatSeoSnippet } from '../../../lib/structured-data';
+import { formatStraightLineDistance, getNearbyEntries } from '../../../lib/nearby';
 export async function getStaticPaths() {
   const dataset = getContentArchive();
   return locales.flatMap((locale) =>
@@ -59,6 +60,9 @@ const jsonLd = buildPlaceJsonLd({
 });
 const canonicalPath = `/${locale}/places/${place.slug[locale]}/`;
 const canonicalUrl = getAbsoluteCanonicalUrl(canonicalPath);
+const nearby = getNearbyEntries(place, dataset);
+const trailCategory = dataset.categories.find((item) => item.id === 'trail');
+const hasNearby = nearby.places.length > 0 || nearby.trails.length > 0;
 ---
 
 <BaseLayout
@@ -158,5 +162,88 @@ const canonicalUrl = getAbsoluteCanonicalUrl(canonicalPath);
         </ul>
       </div>
     </div>
+    {
+      hasNearby && (
+        <section class="nearby-section" aria-labelledby="nearby-heading">
+          <div class="nearby-header">
+            <h2 id="nearby-heading" class="section-title">
+              {ui.nearbyHeading}
+            </h2>
+            <p class="nearby-note">{ui.straightLineNote}</p>
+          </div>
+          <div class="nearby-grid">
+            {nearby.places.length > 0 && (
+              <div class="nearby-group">
+                <h3 class="eyebrow">{ui.nearbyPlaces}</h3>
+                <ul class="nearby-list">
+                  {nearby.places.map(({ entry, distanceMeters }) => {
+                    const entryCategory = dataset.categories.find(
+                      (item) => item.id === entry.category,
+                    );
+                    const formattedDistance = formatStraightLineDistance(distanceMeters, locale);
+                    return (
+                      <li>
+                        <a class="nearby-item" href={`/${locale}/places/${entry.slug[locale]}/`}>
+                          <span
+                            class="nearby-item-icon"
+                            style={`background:${entryCategory?.color ?? 'var(--deep-olive)'}`}
+                            aria-hidden="true"
+                          >
+                            {entryCategory?.icon ?? '•'}
+                          </span>
+                          <span class="nearby-item-copy">
+                            <strong>{entry.title[locale]}</strong>
+                            {entryCategory && <small>{entryCategory.label[locale]}</small>}
+                          </span>
+                          <span
+                            class="nearby-distance"
+                            aria-label={`${formattedDistance} ${ui.straightLineSuffix}`}
+                          >
+                            {formattedDistance}
+                          </span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
+            {nearby.trails.length > 0 && (
+              <div class="nearby-group">
+                <h3 class="eyebrow">{ui.nearbyTrails}</h3>
+                <ul class="nearby-list">
+                  {nearby.trails.map(({ entry, distanceMeters }) => {
+                    const formattedDistance = formatStraightLineDistance(distanceMeters, locale);
+                    return (
+                      <li>
+                        <a class="nearby-item" href={`/${locale}/trails/${entry.slug[locale]}/`}>
+                          <span
+                            class="nearby-item-icon"
+                            style={`background:${trailCategory?.color ?? 'var(--olive)'}`}
+                            aria-hidden="true"
+                          >
+                            {trailCategory?.icon ?? '⌁'}
+                          </span>
+                          <span class="nearby-item-copy">
+                            <strong>{entry.title[locale]}</strong>
+                            <small>{entry.eyebrow[locale]}</small>
+                          </span>
+                          <span
+                            class="nearby-distance"
+                            aria-label={`${formattedDistance} ${ui.straightLineSuffix}`}
+                          >
+                            {formattedDistance}
+                          </span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      )
+    }
   </article>
 </BaseLayout>
